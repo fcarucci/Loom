@@ -166,17 +166,19 @@ async function stageSite(options) {
   const files = new Map([
     ['updates.xri', manifest], [attrs.fileName, archive], ['LICENSE', fs.readFileSync(path.join(updater, 'LICENSE'))],
     ['index.html', Buffer.from(fs.readFileSync(path.join(root, 'website/index.html'), 'utf8').replaceAll('{{PACKAGE_FILE}}', escape(attrs.fileName)).replaceAll('{{PACKAGE_TITLE}}', escape(attrs.title || 'Loom scripts')))],
+    ['tools.html', fs.readFileSync(path.join(root, 'website/tools.html'))],
     ['pixinsight.html', Buffer.from(fs.readFileSync(path.join(root, 'website/pixinsight.html'), 'utf8').replaceAll('{{PACKAGE_FILE}}', escape(attrs.fileName)).replaceAll('{{PACKAGE_TITLE}}', escape(attrs.title || 'Loom scripts')))],
     ['cli.html', Buffer.from(fs.readFileSync(path.join(root, 'website/cli.html'), 'utf8').replace('{{CLI_DOWNLOADS}}', cliDownloads).replace('{{CLI_HELP}}', escape(cliHelp)))],
     ['cli-release.json', cliRelease],
     ['cli-help.txt', Buffer.from(cliHelp)],
     ...['styles.css','app.js'].map(name => [name, fs.readFileSync(path.join(root, 'website', name))]),
-    ...['loom-mark.svg','loom-social.png','favicon.svg','platesolve-gpu-stars.png','fly-through-iris.jpg','fly-through-elephant.jpg'].map(name => ['assets/' + name, fs.readFileSync(path.join(root, 'website/assets', name))]),
+    ...['loom-mark.svg','loom-social.png','favicon.svg','platesolve-gpu-stars.png','fly-through-iris.jpg','fly-through-elephant.jpg',
+      'studio-integration.webp','studio-library.webp','studio-develop.webp','studio-elephant-trunk.webp','studio-iris-nebula.webp'].map(name => ['assets/' + name, fs.readFileSync(path.join(root, 'website/assets', name))]),
     ...['loom.png','frame-selector.png','fly-through.png','banner.jpg'].map(name => ['assets/' + name, fs.readFileSync(path.join(root, 'pixinsight/docs/images', name))])
   ]);
   // Pages and browsers can cache assets across HTML deployments. Every page
   // requests the exact bytes staged in this release, including on Safari.
-  for (const name of ['index.html', 'pixinsight.html', 'cli.html']) {
+  for (const name of ['index.html', 'tools.html', 'pixinsight.html', 'cli.html']) {
     let html = files.get(name).toString('utf8');
     for (const asset of ['styles.css', 'app.js']) {
       html = html.replaceAll('"' + asset + '"', '"' + assetUrl(asset, files.get(asset)) + '"');
