@@ -28,6 +28,19 @@ test('stages only current signed artifacts and approved site assets without chan
   for(const name of ['fly-through-iris.jpg','fly-through-elephant.jpg'])assert.deepEqual(fs.readFileSync(path.join(f.output,'assets',name)),fs.readFileSync(path.join(root,'website/assets',name)));
   const html=fs.readFileSync(path.join(f.output,'index.html'),'utf8');
   assert.ok(html.includes('href="pixinsight.html"'));
+  assert.ok(html.includes('href="tools.html"'));
+  assert.match(html, /<title>Loom Studio — From capture to masters, in one click<\/title>/);
+  assert.match(html, /Coming soon/);
+  for (const name of ['studio-integration.webp', 'studio-library.webp', 'studio-develop.webp',
+    'studio-elephant-trunk.webp', 'studio-iris-nebula.webp']) {
+    assert.ok(html.includes('src="assets/' + name + '"'), name);
+    assert.deepEqual(fs.readFileSync(path.join(f.output, 'assets', name)),
+      fs.readFileSync(path.join(root, 'website/assets', name)));
+  }
+  const tools = fs.readFileSync(path.join(f.output, 'tools.html'), 'utf8');
+  for (const id of ['loom', 'frame-selector', 'fly-through', 'platesolve', 'siril']) {
+    assert.ok(tools.includes('id="' + id + '"'), id);
+  }
   assert.ok(!html.includes('Install Loom<br>in PixInsight.'));
   assert.ok(!html.includes('Manage Repositories'));
   assert.ok(!html.includes('{{'));
@@ -137,7 +150,7 @@ test('rejects a second current package for the same module under a different ZIP
 test('every page pins CSS and JavaScript to their deployed content, so cached assets cannot hide a release', t=>{
  const f=fixture(t); const result=f.run(); assert.equal(result.status,0,result.stderr);
  const crypto=require('node:crypto');
- for(const page of ['index.html','pixinsight.html']) {
+ for(const page of ['index.html','tools.html','pixinsight.html','cli.html']) {
   const html=fs.readFileSync(path.join(f.output,page),'utf8');
   for(const asset of ['styles.css','app.js']) {
    const bytes=fs.readFileSync(path.join(f.output,asset));

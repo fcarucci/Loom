@@ -1,5 +1,10 @@
 'use strict';
 document.documentElement.classList.add('js');
+// Bookmarks to the earlier homepage's tool sections still reach those sections.
+const toolSections = ['#loom', '#frame-selector', '#fly-through', '#platesolve', '#siril'];
+if (document.body.classList.contains('studio-home') && toolSections.includes(location.hash)) {
+ location.replace('tools.html' + location.hash);
+}
 const toggle=document.querySelector('.nav-toggle');
 const nav=document.querySelector('#main-nav');
 if(toggle&&nav){
@@ -64,3 +69,27 @@ document.querySelectorAll('.reel-poster[data-video]').forEach(poster=>{
   player.focus();
  });
 });
+
+// Crop each photograph with extra room for drift while its section scrolls.
+const scenes = [...document.querySelectorAll('[data-parallax]')];
+if (scenes.length) {
+ const layers = scenes.map(scene => [scene, scene.querySelector('.studio-sky')]);
+ let frame = 0;
+ const paint = () => {
+  frame = 0;
+  if (reduced.matches) return;
+  for (const [scene, layer] of layers) {
+   const bounds = scene.getBoundingClientRect();
+   if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) continue;
+   const progress = (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height);
+   layer.style.setProperty('--studio-parallax', ((progress - .5) * 128).toFixed(1) + 'px');
+  }
+ };
+ const schedule = () => {
+  if (!frame && !reduced.matches) frame = requestAnimationFrame(paint);
+ };
+ window.addEventListener('scroll', schedule, { passive: true });
+ window.addEventListener('resize', schedule);
+ reduced.addEventListener('change', schedule);
+ schedule();
+}
