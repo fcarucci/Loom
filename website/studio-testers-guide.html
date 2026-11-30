@@ -20,42 +20,112 @@
   <header class="instructions-heading">
     <p class="eyebrow">Loom Studio · Tester guide</p>
     <h1>From frames to finished image</h1>
-    <p class="section-intro">Open a project or choose <strong>New project</strong>. The four icons across the top move you through the workflow. Hover over an icon to see its name.</p>
+    <p class="section-intro">Open a project or choose <strong>New project</strong>. Use the four icons at the top of the workspace to switch modules. Hover over a control to see its name.</p>
+    <nav class="button-row" aria-label="Module chapters">
+      <a class="button button-secondary" href="#subframes">Subframes</a>
+      <a class="button button-secondary" href="#integrate">Integrate</a>
+      <a class="button button-secondary" href="#preprocess">Preprocess</a>
+      <a class="button button-secondary" href="#develop">Develop</a>
+    </nav>
   </header>
-  <div class="instructions-grid">
-    <section class="instruction-panel" aria-labelledby="subframes">
-      <h2 id="subframes">Subframes</h2>
-      <p>Import and review the individual exposures from your capture sessions.</p>
-      <ol>
-        <li>Choose <strong>Import</strong> and select the folder containing your captures and calibration frames.</li>
-        <li>Check the thumbnails and quality measurements. Use <strong>Measure now</strong> if measurements are pending, then reject any frames you want to exclude.</li>
-      </ol>
-    </section>
-    <section class="instruction-panel" aria-labelledby="integrate">
-      <h2 id="integrate">Integrate</h2>
-      <p>Calibrate, align, and stack the included exposures into masters.</p>
-      <ol>
-        <li>Review the integration plan and its calibration inputs.</li>
-        <li>Choose <strong>Make masters</strong>. Review any missing inputs the app reports, then check the masters it produces.</li>
-      </ol>
-    </section>
-    <section class="instruction-panel" aria-labelledby="preprocess">
-      <h2 id="preprocess">Preprocess</h2>
-      <p>Turn the masters into images ready for Develop. Loom Studio selects a workflow based on the data in the project.</p>
-      <ol>
-        <li>Open <strong>Preprocess options</strong> to review the colour or palette workflow and the tools it needs.</li>
-        <li>Run Preprocess and inspect the results. Use the report to identify any missing tools or inputs.</li>
-      </ol>
-    </section>
-    <section class="instruction-panel" aria-labelledby="develop">
-      <h2 id="develop">Develop</h2>
-      <p>Finish the image using live controls for colour, light, and stars.</p>
-      <ol>
-        <li>Open a processed image, adjust the controls, and use the layer visibility controls to inspect the result.</li>
-        <li>Choose <strong>Export picture</strong> for the finished image or <strong>Save PSB</strong> for a Photoshop document.</li>
-      </ol>
-    </section>
-  </div>
+
+  <section class="cli-section module-chapter" id="subframes" aria-labelledby="subframes-title">
+    <h2 class="section-title" id="subframes-title">Subframes</h2>
+    <p class="section-intro">Import your capture sessions and decide which individual exposures should contribute to the stack.</p>
+    <div class="instructions-grid">
+      <div class="instruction-panel">
+        <h3>Import a session</h3>
+        <ol>
+          <li>Open <strong>Subframes</strong> and choose <strong>Import</strong>. Select the folder containing your lights and any calibration frames you want to bring into the project.</li>
+          <li>Leave the originals in place if you want Loom Studio to link to the files. Keep that source accessible for later processing. If you want the project to have its own copies, use the copy option.</li>
+          <li>Check the finished import report for the files and sessions you expected. If a file could not be read, check the reported reason, then retry the import after fixing it.</li>
+        </ol>
+      </div>
+      <div class="instruction-panel">
+        <h3>Review the exposures</h3>
+        <p>Use <strong>Measure now</strong> if the project still has pending measurements. Review points in the graph alongside their previews, or use the frame table to scan the figures across a session.</p>
+        <p><strong>FWHM</strong> measures star width. Lower values generally mean sharper stars. <strong>Eccentricity</strong> measures elongation, and <strong>SNR</strong> helps you compare signal quality. Begin by comparing similar exposures from the same filter and session.</p>
+        <p>Pick outliers in the graph and check the preview for trailing, clouds, or other defects. Review the inclusion criteria and use the frame’s accept or reject control when you want to override its automatic verdict.</p>
+      </div>
+    </div>
+    <div class="instruction-panel module-check">
+      <h3>Before you integrate</h3>
+      <p>Check that each intended filter has enough usable frames and that any manual rejects are deliberate. If a session or filter is unexpectedly missing, confirm its import report before adjusting the quality criteria.</p>
+    </div>
+  </section>
+
+  <section class="cli-section module-chapter" id="integrate" aria-labelledby="integrate-title">
+    <h2 class="section-title" id="integrate-title">Integrate</h2>
+    <p class="section-intro">Calibrate, align, and combine the included exposures into linear masters for preprocessing.</p>
+    <div class="instructions-grid">
+      <div class="instruction-panel">
+        <h3>Read the plan</h3>
+        <p>Review the session and filter groups, the included light counts, and the calibration inputs. Check the frame count against Subframes before running a long stack.</p>
+        <p>Follow any calibration issue to the affected session or filter. For missing or incompatible calibration frames, check the camera, exposure settings and filter where relevant. Add or correct the inputs before rerunning the plan.</p>
+        <p>Start with the project’s current frame weighting and drizzle settings for your first successful run. If you are evaluating a change, adjust one setting at a time and compare the resulting masters.</p>
+      </div>
+      <div class="instruction-panel">
+        <h3>Make and inspect masters</h3>
+        <ol>
+          <li>Choose <strong>Make masters</strong>. The preflight checks the selections and measures eligible frames that still need measurements.</li>
+          <li>Follow the run progress. If it stops, read the issue or report to see which input or stage needs attention.</li>
+          <li>Inspect the finished masters while the stack is fresh in your mind. Check the filter coverage and integration totals. Zoom in to check star alignment and inspect the edges for registration or calibration artifacts.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="instruction-panel module-check">
+      <h3>Before you preprocess</h3>
+      <p>Confirm that the current masters cover the workflow you intend to use. If a stack used fewer lights than expected, return to Subframes and review the corresponding inclusion decisions before making masters again.</p>
+    </div>
+  </section>
+
+  <section class="cli-section module-chapter" id="preprocess" aria-labelledby="preprocess-title">
+    <h2 class="section-title" id="preprocess-title">Preprocess</h2>
+    <p class="section-intro">Turn the integrated masters into products that you can open and adjust in Develop.</p>
+    <div class="instructions-grid">
+      <div class="instruction-panel">
+        <h3>Choose how to process the masters</h3>
+        <p>Loom Studio detects the available masters and chooses a route for broadband LRGB, one-shot colour, narrowband, or a single emission line. Review the proposed inputs when you have multiple master sets.</p>
+        <p>Open <strong>Preprocess options</strong> to review the workflow. The controls depend on the masters and tools available. For narrowband data, inspect the palette and channel choices. For broadband data, verify the colour combination and luminance choices offered for the project.</p>
+        <p>Review the processing stages you intend to use, such as background correction, stretching, or star separation. If a selected stage requires an external tool, confirm the app can find it before you start.</p>
+      </div>
+      <div class="instruction-panel">
+        <h3>Run and review the outputs</h3>
+        <ol>
+          <li>Run Preprocess with the selected options. Watch the stage names in the progress view to see which product is being prepared.</li>
+          <li>Review the output tiles and any warnings. Inspect the stretched image for obvious gradients, unexpected colour, or clipped bright areas. Where the workflow creates separate star and starless products, check both.</li>
+          <li>If a stage reports a missing or incompatible tool, review the affected option and the run report. Correct the tool setup or choose a workflow that uses the tools available to you.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="instruction-panel module-check">
+      <h3>Before you develop</h3>
+      <p>Verify that the output you want was produced by the latest successful run. If Develop says an image is unstretched, enable stretching in Preprocess options and run again.</p>
+    </div>
+  </section>
+
+  <section class="cli-section module-chapter" id="develop" aria-labelledby="develop-title">
+    <h2 class="section-title" id="develop-title">Develop</h2>
+    <p class="section-intro">Refine the processed image on the canvas, compare edits, and produce the final picture or a layered Photoshop document.</p>
+    <div class="instructions-grid">
+      <div class="instruction-panel">
+        <h3>Work on the picture</h3>
+        <ol>
+          <li>Open a processed image. Start in the overall view to judge composition and balance, then zoom in to check stars and fine detail.</li>
+          <li>Adjust colour and light in small steps. Try vibrance or temperature for colour balance, then review the background and bright regions before pushing contrast further.</li>
+          <li>Use the <strong>Layers</strong> controls to isolate the available components. When separate star layers are available, use the star controls to adjust their intensity or saturation while checking how they sit against the deep-sky object.</li>
+          <li>Use <strong>Before and after</strong> to compare the edits with the starting image. Apply a crop when you know which borders you want to keep.</li>
+        </ol>
+      </div>
+      <div class="instruction-panel">
+        <h3>Save or export</h3>
+        <p>Choose <strong>Export picture</strong> for the rendered image. Review the export settings and destination in the dialog, then open the exported file to check that it has the crop and look you expect.</p>
+        <p>Choose <strong>Save PSB</strong> when you want a layered Photoshop document to continue editing. Check the result in your layer editor if you plan to rely on its appearance there. Some adjustment layers can render slightly differently across editors.</p>
+        <p>If the Develop canvas has no image, return to Preprocess and check that it produced a current stretched product. If it has an image but a control is unavailable, check which layers the selected product contains.</p>
+      </div>
+    </div>
+  </section>
+
   <p><a class="text-link" href="studio-testers.html">Back to downloads and log instructions</a></p>
 </main>
 </body>
