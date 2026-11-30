@@ -60,11 +60,18 @@ test('stages the tester guide and manifest without adding navigation links', t =
   assert.match(guide, /studio-testers[.]js[?]v=/);
   assert.deepEqual(fs.readFileSync(path.join(f.output, 'studio-testers.json')),
     fs.readFileSync(path.join(root, 'website/studio-testers.json')));
+  const modules = fs.readFileSync(path.join(f.output, 'studio-testers-guide.html'), 'utf8');
+  assert.match(guide, /href="studio-testers-guide[.]html"/);
+  assert.match(modules, /href="studio-testers[.]html"/);
+  assert.match(modules, /name="robots" content="noindex, nofollow"/);
+  for (const module of ['Subframes', 'Integrate', 'Preprocess', 'Develop']) {
+    assert.ok(modules.includes('>' + module + '</h2>'), module);
+  }
   const pages = fs.readdirSync(f.output).filter(name =>
-    name.endsWith('.html') && name !== 'studio-testers.html');
+    name.endsWith('.html') && !name.startsWith('studio-testers'));
   for (const name of pages) {
     assert.doesNotMatch(fs.readFileSync(path.join(f.output, name), 'utf8'),
-      /studio-testers[.]html/);
+      /studio-testers(?:-guide)?[.]html/);
   }
 });
 test('fails closed on a damaged archive before creating public output', t => {
