@@ -480,3 +480,8 @@ html.js [data-reveal].is-visible { transform: scale(1); transition: transform 15
 @media (prefers-reduced-motion: reduce) {
   .studio-sky { transform: none; }
 }
+
+.module-chapter { scroll-margin-top: 94px; }
+.module-chapter .instructions-grid { margin-top: 32px; }
+.module-chapter .instruction-panel ol { margin-top: 12px; }
+.module-chapter .module-check { margin-top: 26px; }
