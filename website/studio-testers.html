@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050607">
+  <title>Loom Studio tester builds</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="studio-testers.js" type="module"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="./" aria-label="Loom home"><img class="brand-mark" src="assets/loom-mark.svg" width="38" height="38" alt=""><span class="brand-name">Loom</span></a>
+  </div>
+</header>
+<main id="main" class="instructions-main">
+  <header class="instructions-heading">
+    <p class="eyebrow">Loom Studio</p>
+    <h1>Tester builds</h1>
+    <p class="section-intro" id="build-status" role="status">Checking for the current tester build…</p>
+    <noscript><p>See the <a href="studio-testers.json">build manifest</a> for the download URLs.</p></noscript>
+  </header>
+
+  <div class="instructions-grid">
+    <section class="instruction-panel" aria-labelledby="mac-title">
+      <h2 id="mac-title">macOS</h2>
+      <p>Apple silicon · macOS 14 or later</p>
+      <div data-platform="macos-arm64"></div>
+      <ol>
+        <li>Open the disk image and drag <strong>Loom Studio</strong> into Applications. If the download is a ZIP, unzip it and move the app into Applications.</li>
+        <li>Try opening Loom Studio. If macOS blocks it, go to <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, then confirm.</li>
+      </ol>
+      <p><a href="https://support.apple.com/en-us/102445">Apple’s instructions for opening a non-notarized app</a></p>
+    </section>
+
+    <section class="instruction-panel" aria-labelledby="windows-title">
+      <h2 id="windows-title">Windows</h2>
+      <p>Windows 10 or 11 · x64</p>
+      <div data-platform="windows-x64"></div>
+      <ol>
+        <li>Right-click the ZIP and choose <strong>Extract All</strong>. Open the extracted folder and double-click <code>studio-app.exe</code>.</li>
+        <li>If SmartScreen warns about an unrecognized app, choose <strong>More info → Run anyway</strong> for the build downloaded on this page.</li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="cli-section" aria-labelledby="logs-title">
+    <h2 class="section-title" id="logs-title">Send a report</h2>
+    <p>Reproduce the issue, then choose <strong>Loom Studio → Create diagnostics</strong> and save the ZIP. Send it to the person who invited you to test, with your OS version, what you did, what you expected, and what happened.</p>
+    <p>If the app won’t open, send the latest <code>loom-*.log</code> from the failed launch, including any numbered parts.</p>
+    <dl class="cli-commands">
+      <dt>macOS · Finder → Go to Folder (<kbd>⌘⇧G</kbd>)</dt>
+      <dd><code>~/Library/Application Support/LoomStudio/logs</code></dd>
+      <dt>Windows · Run (<kbd>Win+R</kbd>)</dt>
+      <dd><code>%LOCALAPPDATA%\LoomStudio\logs</code></dd>
+    </dl>
+    <p>If there’s no log, send the exact error or a screenshot. Review logs before sharing if your file paths contain personal information.</p>
+  </section>
+</main>
+</body>
+</html>
