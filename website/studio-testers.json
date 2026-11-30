@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "b646-7cb420c3",
+  "version": "0.1.0",
+  "number": 646,
+  "commit": "7cb420c399cbef9d02e27ce2f82c9ddd84ce948c",
+  "core_commit": "90f7e4987fa7e20d410e6a50308a14ced76ec50f",
+  "tag": "studio-tester-b646-7cb420c3",
+  "published_at": "2026-11-30T20:17:28Z",
+  "expires_at": "2026-12-06T20:17:28Z",
+  "platforms": {
+    "macos-arm64": {
+      "name": "LoomStudio-0.1.0-7cb420c3-macos-arm64.dmg",
+      "sha256": "75235a2250cf967b0686f4baad7c9f8eed845d975047def34c4d13f5735a02c6",
+      "size": 40162239
+    },
+    "windows-x64": {
+      "name": "LoomStudio-0.1.0-b646-7cb420c3-windows-x64.zip",
+      "sha256": "1fd01db5e4c5545e9ce1c4054577654b87cd7cf01437514a0935458a07d38c2a",
+      "size": 36828392
+    }
+  }
+}

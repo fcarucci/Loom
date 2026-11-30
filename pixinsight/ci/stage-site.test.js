@@ -51,6 +51,22 @@ test('stages only current signed artifacts and approved site assets without chan
   assert.ok(instructions.includes('href="'+currentPackage+'"'));
   assert.ok(!instructions.includes('{{'));
 });
+test('stages the tester guide and manifest without adding navigation links', t => {
+  const f = fixture(t);
+  const result = f.run();
+  assert.equal(result.status, 0, result.stderr);
+  const guide = fs.readFileSync(path.join(f.output, 'studio-testers.html'), 'utf8');
+  assert.match(guide, /name="robots" content="noindex, nofollow"/);
+  assert.match(guide, /studio-testers[.]js[?]v=/);
+  assert.deepEqual(fs.readFileSync(path.join(f.output, 'studio-testers.json')),
+    fs.readFileSync(path.join(root, 'website/studio-testers.json')));
+  const pages = fs.readdirSync(f.output).filter(name =>
+    name.endsWith('.html') && name !== 'studio-testers.html');
+  for (const name of pages) {
+    assert.doesNotMatch(fs.readFileSync(path.join(f.output, name), 'utf8'),
+      /studio-testers[.]html/);
+  }
+});
 test('fails closed on a damaged archive before creating public output', t => {
   const f=fixture(t); fs.appendFileSync(path.join(f.updater,currentPackage),'damage');
   const result=f.run(); assert.notEqual(result.status,0); assert.match(result.stderr,/Archive checksum mismatch/); assert.equal(fs.existsSync(f.output),false);
