@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "id": "b681-85c147b9",
+  "id": "b682-2c0c43fc",
   "version": "0.1.0",
-  "number": 681,
-  "commit": "85c147b9227e162ce8e4c0e0bd4850fa1908014f",
+  "number": 682,
+  "commit": "2c0c43fc2324963db426f455c77d947f4bd45a53",
   "core_commit": "58fab23e48733eb4a7be630ff6f22ef46ef5e62f",
-  "tag": "studio-tester-b681-85c147b9",
-  "published_at": "2026-12-04T15:24:28Z",
-  "expires_at": "2026-12-10T15:24:28Z",
+  "tag": "studio-tester-b682-2c0c43fc",
+  "published_at": "2026-12-04T15:40:29Z",
+  "expires_at": "2026-12-10T15:40:29Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b681-85c147b9-macos-arm64.dmg",
-      "sha256": "4f5bb42eb4f0757e17bb0432b4db961256776b7220d398a702fae47d2a3c9fe0",
-      "size": 42215220
+      "name": "LoomStudio-0.1.0-b682-2c0c43fc-macos-arm64.dmg",
+      "sha256": "12764f80d2b2e8a7648899e4d6bd6ac7525f28c92bb4be00f3f5b587132e181a",
+      "size": 42197402
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b681-85c147b9-windows-x64.zip",
-      "sha256": "a1416a986bd71de9b71ee094aca7fb2bc89545dcdec5c8cd66c82365f0a22f08",
-      "size": 38657798
+      "name": "LoomStudio-0.1.0-b682-2c0c43fc-windows-x64.zip",
+      "sha256": "2b9810665b849c1035569d2bde7bda9e528c15846c9dd0609c8af8becfd99722",
+      "size": 38655962
     }
   }
 }
