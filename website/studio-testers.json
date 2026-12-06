@@ -19,5 +19,17 @@
       "sha256": "0955005577159a52573a8f043270194a49d9ddadc8f1b62af2b4d7410e680cdf",
       "size": 39569749
     }
-  }
+  },
+  "changelog": [
+    "Windows startup reliability: Loom now notices that the last start did not finish and starts in minimal mode with a clear notice.",
+    "Windows startup reliability: a stale update lock left by an unclean start is cleared.",
+    "Windows startup reliability: startup-trace.log is written in %LOCALAPPDATA%\\LoomStudio so startup problems can be diagnosed.",
+    "Windows startup reliability: an error box is shown when Loom cannot open.",
+    "GPU calibration and debayer.",
+    "GPU registration: faster, same accuracy as PixInsight (within 0.02-0.04 px).",
+    "Faster registration and measurement.",
+    "Cosmetic correction now matches PixInsight exactly.",
+    "Faster hashing and file-digest persistence on Apple silicon."
+  ]
 }
+
