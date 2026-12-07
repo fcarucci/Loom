@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050607">
+  <meta name="description" content="Adjust the image on the canvas, compare edits, and export the result.">
+  <title>Develop | Loom Studio Manual</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="./"><img class="brand-mark" src="assets/loom-mark.svg" width="38" height="38" alt=""><span class="brand-name">Loom Studio</span></a>
+  </div>
+</header>
+
+<main id="main" class="section-shell studio-manual">
+  <div class="manual-layout">
+    <aside class="manual-sidebar">
+      <nav aria-label="Loom Studio Manual">
+        <a class="text-link" href="studio-cookbook.html#first-master">Back to the cookbook</a>
+        <p class="manual-nav-heading">Modules</p>
+        <a href="studio-subframes.html">Subframes</a>
+        <a href="studio-integrate.html">Integrate</a>
+        <a href="studio-preprocess.html">Preprocess</a>
+        <a href="studio-develop.html" aria-current="page">Develop</a>
+      </nav>
+      <nav aria-label="On this page">
+        <p class="manual-nav-heading">On this page</p>
+        <ul>
+          <li><a href="#open-the-image">Open the image</a></li>
+          <li><a href="#adjust-color-light-and-stars">Adjust color, light, and stars</a></li>
+          <li><a href="#export-or-keep-editing-in-photoshop">Export or keep editing in Photoshop</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <article class="manual-chapter">
+      <header class="manual-heading">
+        <p class="eyebrow">Loom Studio Manual</p>
+        <h1>Develop</h1>
+        <p class="section-intro">Adjust the image on the canvas, compare edits, and export the result.</p>
+      </header>
+      <figure class="manual-figure">
+        <a class="studio-shot" href="assets/studio-develop.webp">
+          <img src="assets/studio-develop.webp" width="2080" height="1358" alt="Open a full-size view of the Develop canvas and its adjustment panels">
+        </a>
+        <figcaption>Adjust the image on the canvas, with separate star controls when the project has star layers.</figcaption>
+      </figure>
+      <section id="open-the-image" class="manual-section">
+        <h2>Open the image</h2>
+        <p>Open <strong>Develop</strong> after preprocessing. Start with the whole image in view so you can judge the overall color and brightness. If the canvas has no image, return to <a href="studio-preprocess.html">Preprocess</a> and check that the run produced a stretched result.</p>
+      </section>
+      <section id="adjust-color-light-and-stars" class="manual-section">
+        <h2>Adjust color, light, and stars</h2>
+        <dl>
+          <dt>Color and light</dt><dd>Use controls such as Vibrance and Temperature to adjust color. Work in small steps and look at both the background and the brightest parts of the image.</dd>
+          <dt>Layers and stars</dt><dd>Use the layer visibility controls to see individual parts of the image. If you ran star separation, adjust the available star controls to change how strongly the stars stand out.</dd>
+          <dt>Crop and compare</dt><dd>Crop the edges to frame the subject. Use <strong>Before and after</strong> to compare your edits with your starting image, and zoom in for a closer look at the detail.</dd>
+        </dl>
+      </section>
+      <section id="export-or-keep-editing-in-photoshop" class="manual-section">
+        <h2>Export or keep editing in Photoshop</h2>
+        <dl>
+          <dt>Export picture</dt><dd>Use this for a rendered image. Check the file settings and destination in the export dialog, then open the exported file to confirm the result.</dd>
+          <dt>Save PSB</dt><dd>Use this to save a layered Photoshop document when you want to continue editing there.</dd>
+        </dl>
+      </section>
+    </article>
+  </div>
+</main>
+</body>
+</html>

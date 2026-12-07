@@ -532,3 +532,38 @@ html.js [data-reveal].is-visible { transform: scale(1); transition: transform 15
   .cookbook-steps { margin-top: 30px; padding-left: 26px; }
   .cookbook-step { padding-block: 28px; }
 }
+
+/* Module manuals share a reading column and keep the four modules in reach. */
+.cookbook-manual-link { text-decoration-color: var(--muted); text-decoration-thickness: 1px; }
+.studio-manual { padding-top: clamp(116px, 12vw, 174px); padding-bottom: clamp(52px, 9vw, 126px); }
+.manual-layout { display: grid; grid-template-columns: minmax(170px, 220px) minmax(0, 780px); gap: clamp(30px, 6vw, 96px); }
+.manual-sidebar { align-self: start; position: sticky; top: 114px; }
+.manual-sidebar nav + nav { margin-top: 26px; }
+.manual-sidebar nav > a { display: block; }
+.manual-sidebar a { color: var(--secondary); font-size: 15px; text-decoration: none; padding: 4px 0; }
+.manual-sidebar .text-link { text-decoration: underline; }
+.manual-sidebar a:hover, .manual-sidebar a[aria-current="page"] { color: var(--text); }
+.manual-sidebar a[aria-current="page"] { font-weight: bold; }
+.manual-nav-heading { color: var(--muted); font-size: 13px; margin: 22px 0 5px; }
+.manual-sidebar ul { margin: 0; padding: 0; list-style: none; }
+.manual-sidebar li + li { margin-top: 6px; }
+.manual-heading h1 { font-size: clamp(50px, 8vw, 96px); margin-bottom: 18px; }
+.manual-figure { margin: 32px 0 48px; }
+.manual-figure figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.manual-section { border-top: 1px solid var(--rule); margin-top: 38px; padding-top: 28px; }
+.manual-section h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -.035em; line-height: 1.16; margin-bottom: 16px; }
+.manual-section p, .manual-section li, .manual-section dd { color: var(--secondary); font-size: 17px; }
+.manual-section strong, .manual-section dt { color: var(--text); font-weight: 600; }
+.manual-section ol { padding-left: 1.4em; }
+.manual-section li + li { margin-top: 8px; }
+.manual-section dt { margin-top: 12px; }
+.manual-section dd { margin: 2px 0 12px; }
+@media (max-width: 800px) {
+  .studio-manual { padding-top: 32px; }
+  .manual-layout { display: block; }
+  .manual-sidebar { position: static; border-bottom: 1px solid var(--rule); padding-bottom: 22px; margin-bottom: 30px; }
+  .manual-sidebar nav:first-child > a:not(.text-link) { display: inline-block; margin-right: 14px; }
+  .manual-sidebar nav + nav { margin-top: 14px; }
+  .manual-nav-heading { margin-top: 12px; }
+  .manual-figure { margin: 24px 0 36px; }
+}

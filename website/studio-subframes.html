@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050607">
+  <meta name="description" content="Import your captures and choose which exposures go into the stack.">
+  <title>Subframes | Loom Studio Manual</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="./"><img class="brand-mark" src="assets/loom-mark.svg" width="38" height="38" alt=""><span class="brand-name">Loom Studio</span></a>
+  </div>
+</header>
+
+<main id="main" class="section-shell studio-manual">
+  <div class="manual-layout">
+    <aside class="manual-sidebar">
+      <nav aria-label="Loom Studio Manual">
+        <a class="text-link" href="studio-cookbook.html#first-master">Back to the cookbook</a>
+        <p class="manual-nav-heading">Modules</p>
+        <a href="studio-subframes.html" aria-current="page">Subframes</a>
+        <a href="studio-integrate.html">Integrate</a>
+        <a href="studio-preprocess.html">Preprocess</a>
+        <a href="studio-develop.html">Develop</a>
+      </nav>
+      <nav aria-label="On this page">
+        <p class="manual-nav-heading">On this page</p>
+        <ul>
+          <li><a href="#import-a-night">Import a night</a></li>
+          <li><a href="#review-the-exposures">Review the exposures</a></li>
+          <li><a href="#understand-the-quality-readings">Understand the quality readings</a></li>
+          <li><a href="#add-more-data">Add more data</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <article class="manual-chapter">
+      <header class="manual-heading">
+        <p class="eyebrow">Loom Studio Manual</p>
+        <h1>Subframes</h1>
+        <p class="section-intro">Import your captures and choose which exposures go into the stack.</p>
+      </header>
+      <figure class="manual-figure">
+        <div class="cookbook-screenshot-placeholder">Subframes screenshot</div>
+        <figcaption>Compare frame measurements with the preview when deciding which exposures to keep.</figcaption>
+      </figure>
+      <section id="import-a-night" class="manual-section">
+        <h2>Import a night</h2>
+        <p>Open your project and switch to <strong>Subframes</strong>. Choose <strong>Import new subs and flats</strong> and select the folder with your captures. You can bring several nights in together.</p>
+        <p>Loom groups the files by observing night. A night runs from local noon to the next local noon, so exposures taken after midnight stay with the evening you started. If Loom asks for a time zone, choose the one at the capture site. When import finishes, read the summary if any files were skipped.</p>
+      </section>
+      <section id="review-the-exposures" class="manual-section">
+        <h2>Review the exposures</h2>
+        <ol>
+          <li>Open an observing night and choose a filter if you used several. If measurements are pending, choose <strong>Measure now</strong>.</li>
+          <li>Use the quality graph to spot unusual frames or switch to the list to compare individual readings. Select a frame to see its preview.</li>
+          <li>Use the accept or reject control to override a decision. Check the preview for cloud, trailing, or other defects before rejecting a frame based on a number alone.</li>
+        </ol>
+      </section>
+      <section id="understand-the-quality-readings" class="manual-section">
+        <h2>Understand the quality readings</h2>
+        <dl>
+          <dt>FWHM</dt><dd>How wide the stars look. Smaller values usually mean sharper stars.</dd>
+          <dt>Eccentricity</dt><dd>How stretched out the stars are. Values closer to zero mean rounder stars.</dd>
+          <dt>Star count</dt><dd>How many stars Loom detected. A drop among similar frames can point to cloud or haze.</dd>
+          <dt>SNR</dt><dd>Signal-to-noise ratio. Compare it across similar exposures from the same filter and night.</dd>
+        </dl>
+      </section>
+      <section id="add-more-data" class="manual-section">
+        <h2>Add more data</h2>
+        <p>Return to the same project when you collect another night. Import the new exposures and review their selection. The accepted frames are available the next time you choose <strong>Make masters</strong> in <a href="studio-integrate.html">Integrate</a>.</p>
+        <p>If you already have masters made elsewhere, use <strong>Import masters</strong> to bring them into the project and continue in <a href="studio-preprocess.html">Preprocess</a>.</p>
+      </section>
+    </article>
+  </div>
+</main>
+</body>
+</html>
