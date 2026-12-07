@@ -1,29 +1,32 @@
 {
   "schema": 1,
-  "id": "b689-b52a36cc",
+  "id": "b690-c34608bf",
   "version": "0.1.0",
-  "number": 689,
-  "commit": "b52a36cc5a5aae662ac95f3546d165235af33ee7",
-  "core_commit": "0d322a9c2d93a72faf28c7d629a19f6030b57dd2",
-  "tag": "studio-tester-b689-b52a36cc",
-  "published_at": "2026-12-06T04:41:22Z",
-  "expires_at": "2026-12-12T04:41:22Z",
+  "number": 690,
+  "commit": "c34608bf562384d6133264b9e0bca11bbae601bd",
+  "core_commit": "3d63b38a69894972107c07830e727721e717efc1",
+  "tag": "studio-tester-b690-c34608bf",
+  "published_at": "2026-12-07T16:46:57Z",
+  "expires_at": "2026-12-13T16:46:57Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b689-b52a36cc-macos-arm64.dmg",
-      "sha256": "09d5b46acdd9f95a335477eb566d69c93034f37ff392f243b0bc6498e0d1df91",
-      "size": 44402828
+      "name": "LoomStudio-0.1.0-b690-c34608bf-macos-arm64.dmg",
+      "sha256": "b9a313b648b7e81fd3c21aa18b5555d8735f06e5e4ca5985986de4a2679378d6",
+      "size": 44911185
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b689-b52a36cc-windows-x64.zip",
-      "sha256": "748c04fb40a1ee8df0eacd17a00e6a526d040c40d9efb7438b8827cbed2a00ec",
-      "size": 39564018
+      "name": "LoomStudio-0.1.0-b690-c34608bf-windows-x64.zip",
+      "sha256": "6d25a1d31c3ec8a54d64a8c9fdc476ea9717168dc4c5be4595440189aa750eb5",
+      "size": 39883121
     }
   },
   "changelog": [
-    "Crash logs from Windows and macOS builds now record the exact crash location (module and offset for every frame, and the build id), so problems can be diagnosed from a log.",
-    "Local normalization on machines with a strong CPU also refits part of the stars on the CPU while the GPU works (faster on busy GPUs; results unchanged).",
-    "Catalogue downloads for plate solving run more requests at once.",
-    "The updater can now install builds whose program file is named loom_studio.exe as well as studio-app.exe (preparation for a rename; nothing visible changes)."
+    "SyQon DeepGradient now uses the local DeepGradient Mini model; DeepGradient Pro runs only when you choose it.",
+    "Cancel now stops external tools immediately, and a tool that shows no sign of life for two to five minutes is stopped with a clear message.",
+    "If the graphics driver resets during processing, Loom restarts itself and tells you what happened; the diagnostics zip now includes a GPU trace.",
+    "Frame weights for colour images are now measured per channel; weights cached by earlier builds are measured again once.",
+    "Integration and drizzle use a large-scale rejection that leaves stars intact.",
+    "Develop can show HDR on capable displays and export HDR JPEG XL.",
+    "If Loom crashes after it has opened, the next start is now normal instead of minimal mode."
   ]
 }
