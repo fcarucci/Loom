@@ -246,8 +246,12 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
+      actions: read
       pages: write
       id-token: write
+
+    env:
+      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
 
     environment:
       name: github-pages
@@ -266,9 +270,32 @@ jobs:
         # failed downloads/checks stop the job rather than dropping modules.
         run: node ci/stage-site.js --updater repo --out dist/repo --native-release ../website/native-release.json --modules-cache dist/native-input
 
-      - uses: actions/upload-pages-artifact@v3
+      - id: upload-pages
+        uses: actions/upload-pages-artifact@v3
         with:
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
           path: pixinsight/dist/repo
+
+      - name: Wait for the Pages artifact to be listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.upload-pages.outputs.artifact_id }}
+        run: |
+          set -euo pipefail
+          test -n "$PAGES_ARTIFACT_ID"
+          # An upload can succeed before the artifact is visible to deployment.
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$PAGES_ARTIFACT_NAME"
+          for attempt in {1..12}; do
+            if listed_id=$(timeout 10 gh api "$endpoint" --jq '.artifacts[] | select(.expired == false) | .id') &&
+               [[ "$listed_id" == "$PAGES_ARTIFACT_ID" ]]; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The uploaded Pages artifact was not listed for this run." >&2
+          exit 1
 
       - id: deploy
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
