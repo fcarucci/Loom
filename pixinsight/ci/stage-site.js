@@ -163,7 +163,7 @@ async function stageSite(options) {
   const cliRelease = fs.readFileSync(path.join(root, 'website/cli-release.json'));
   const cliDownloads = renderCliDownloads(JSON.parse(cliRelease));
   const cliHelp = fs.readFileSync(path.join(root, 'website/cli-help.txt'), 'utf8');
-  const studioManuals = ['studio-subframes.html', 'studio-integrate.html', 'studio-preprocess.html', 'studio-develop.html'];
+  const studioManuals = ['studio-project-library.html', 'studio-subframes.html', 'studio-integrate.html', 'studio-preprocess.html', 'studio-develop.html'];
   const files = new Map([
     ['updates.xri', manifest], [attrs.fileName, archive], ['LICENSE', fs.readFileSync(path.join(updater, 'LICENSE'))],
     ['index.html', Buffer.from(fs.readFileSync(path.join(root, 'website/index.html'), 'utf8').replaceAll('{{PACKAGE_FILE}}', escape(attrs.fileName)).replaceAll('{{PACKAGE_TITLE}}', escape(attrs.title || 'Loom scripts')))],
@@ -176,7 +176,7 @@ async function stageSite(options) {
     ['cli-help.txt', Buffer.from(cliHelp)],
     ...['styles.css','app.js'].map(name => [name, fs.readFileSync(path.join(root, 'website', name))]),
     ...['loom-mark.svg','loom-social.png','favicon.svg','platesolve-gpu-stars.png','fly-through-iris.jpg','fly-through-elephant.jpg',
-      'studio-integration.webp','studio-library.webp','studio-develop.webp','studio-elephant-trunk.webp','studio-iris-nebula.webp'].map(name => ['assets/' + name, fs.readFileSync(path.join(root, 'website/assets', name))]),
+      'studio-app-icon.png','studio-integration.webp','studio-library.webp','studio-develop.webp','studio-elephant-trunk.webp','studio-iris-nebula.webp'].map(name => ['assets/' + name, fs.readFileSync(path.join(root, 'website/assets', name))]),
     ...['loom.png','frame-selector.png','fly-through.png','banner.jpg'].map(name => ['assets/' + name, fs.readFileSync(path.join(root, 'pixinsight/docs/images', name))])
   ]);
   // Pages and browsers can cache assets across HTML deployments. Every page

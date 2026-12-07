@@ -534,9 +534,6 @@ html.js [data-reveal].is-visible { transform: scale(1); transition: transform 15
 }
 
 /* Module manuals share a reading column and keep the four modules in reach. */
-.cookbook-manual-nav { margin-top: 32px; }
-.cookbook-manual-nav h3 { font-size: 17px; margin-bottom: 12px; }
-.cookbook-manual-nav .button-row { margin-top: 0; }
 .cookbook-manual-link { text-decoration-color: var(--secondary); text-decoration-thickness: 2px; }
 .studio-manual { padding-top: clamp(116px, 12vw, 174px); padding-bottom: clamp(52px, 9vw, 126px); }
 .manual-layout { display: grid; grid-template-columns: minmax(170px, 220px) minmax(0, 780px); gap: clamp(30px, 6vw, 96px); }

@@ -79,11 +79,13 @@ test('publishes each module manual linked from the cookbook', t => {
   const result = f.run();
   assert.equal(result.status, 0, result.stderr);
   const cookbook = fs.readFileSync(path.join(f.output, 'studio-cookbook.html'), 'utf8');
-  for (const module of ['subframes', 'integrate', 'preprocess', 'develop']) {
+  assert.doesNotMatch(cookbook, /cookbook-manual-nav/);
+  for (const module of ['project-library', 'subframes', 'integrate', 'preprocess', 'develop']) {
     const name = `studio-${module}.html`;
-    assert.ok(cookbook.includes(`href="${name}"`), name);
+    assert.ok(cookbook.includes(`<h3><a class="cookbook-manual-link" href="${name}">`), name);
     const manual = fs.readFileSync(path.join(f.output, name), 'utf8');
     assert.match(manual, /href="studio-cookbook[.]html#first-master"/);
+    assert.ok(manual.includes('src="assets/studio-app-icon.png"'));
     assert.match(manual, /href="styles[.]css[?]v=[0-9a-f]{16}"/);
   }
 });
