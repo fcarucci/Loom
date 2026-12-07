@@ -173,7 +173,7 @@ test('rejects a second current package for the same module under a different ZIP
 test('every page pins CSS and JavaScript to their deployed content, so cached assets cannot hide a release', t=>{
  const f=fixture(t); const result=f.run(); assert.equal(result.status,0,result.stderr);
  const crypto=require('node:crypto');
- for(const page of ['index.html','tools.html','pixinsight.html','cli.html']) {
+ for(const page of ['index.html','tools.html','pixinsight.html','cli.html','studio-cookbook.html']) {
   const html=fs.readFileSync(path.join(f.output,page),'utf8');
   for(const asset of ['styles.css','app.js']) {
    const bytes=fs.readFileSync(path.join(f.output,asset));
