@@ -169,7 +169,7 @@ async function stageSite(options) {
     ['tools.html', fs.readFileSync(path.join(root, 'website/tools.html'))],
     ['pixinsight.html', Buffer.from(fs.readFileSync(path.join(root, 'website/pixinsight.html'), 'utf8').replaceAll('{{PACKAGE_FILE}}', escape(attrs.fileName)).replaceAll('{{PACKAGE_TITLE}}', escape(attrs.title || 'Loom scripts')))],
     ['cli.html', Buffer.from(fs.readFileSync(path.join(root, 'website/cli.html'), 'utf8').replace('{{CLI_DOWNLOADS}}', cliDownloads).replace('{{CLI_HELP}}', escape(cliHelp)))],
-    ...['studio-testers.html', 'studio-testers-guide.html', 'studio-testers.js', 'studio-testers.json']
+    ...['studio-testers.html', 'studio-testers-guide.html', 'studio-cookbook.html', 'studio-testers.js', 'studio-testers.json']
       .map(name => [name, fs.readFileSync(path.join(root, 'website', name))]),
     ['cli-release.json', cliRelease],
     ['cli-help.txt', Buffer.from(cliHelp)],
@@ -180,7 +180,7 @@ async function stageSite(options) {
   ]);
   // Pages and browsers can cache assets across HTML deployments. Every page
   // requests the exact bytes staged in this release, including on Safari.
-  for (const name of ['index.html', 'tools.html', 'pixinsight.html', 'cli.html', 'studio-testers.html', 'studio-testers-guide.html']) {
+  for (const name of ['index.html', 'tools.html', 'pixinsight.html', 'cli.html', 'studio-testers.html', 'studio-testers-guide.html', 'studio-cookbook.html']) {
     let html = files.get(name).toString('utf8');
     for (const asset of ['styles.css', 'app.js', 'studio-testers.js']) {
       html = html.replaceAll('"' + asset + '"', '"' + assetUrl(asset, files.get(asset)) + '"');

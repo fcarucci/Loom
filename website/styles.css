@@ -485,3 +485,38 @@ html.js [data-reveal].is-visible { transform: scale(1); transition: transform 15
 .module-chapter .instructions-grid { margin-top: 32px; }
 .module-chapter .instruction-panel ol { margin-top: 12px; }
 .module-chapter .module-check { margin-top: 26px; }
+
+/* The cookbook uses the launch photography and a quiet, readable sequence. */
+.cookbook-hero { padding: clamp(124px,13vw,208px) 0 clamp(88px,11vw,160px); }
+.cookbook-hero .studio-sky { object-position: 65% 47%; }
+.cookbook-hero::before {
+  background: linear-gradient(0deg, var(--canvas), transparent 67%),
+    linear-gradient(90deg, rgba(5,6,7,.96), rgba(5,6,7,.82) 42%, rgba(5,6,7,.24));
+}
+.cookbook-hero h1 { max-width: 14ch; font-size: clamp(46px,7.4vw,100px); line-height: 1; }
+.cookbook-hero p:not(.eyebrow) { max-width: 42ch; font-size: clamp(17px,2vw,22px); color: #dedce4; margin: 24px 0 28px; }
+.cookbook-philosophy { padding-bottom: clamp(56px,8vw,110px); }
+.cookbook-philosophy .section-title { max-width: 22ch; margin-bottom: 22px; }
+.cookbook-philosophy p { max-width: 68ch; color: var(--secondary); font-size: 18px; }
+.cookbook-journey { scroll-margin-top: 100px; padding-bottom: clamp(50px,7vw,100px); }
+.cookbook-journey-heading { padding-top: 42px; border-top: 1px solid var(--rule); }
+.cookbook-journey-heading .section-title { max-width: 22ch; }
+.cookbook-steps { margin: 42px 0 0; padding-left: 32px; }
+.cookbook-step { padding: 36px 0; border-top: 1px solid var(--rule); }
+.cookbook-step::marker { color: var(--muted); font-size: 17px; font-variant-numeric: tabular-nums; }
+.cookbook-step-copy { max-width: 62ch; }
+.cookbook-step h3 { margin: 0 0 15px; font-size: clamp(24px,3vw,37px); line-height: 1.15; letter-spacing: -.035em; }
+.cookbook-step p { color: var(--secondary); font-size: 17px; line-height: 1.65; }
+.cookbook-step strong, .cookbook-philosophy strong { color: var(--text); }
+.cookbook-step figure { max-width: 640px; margin: 24px 0 0; }
+.cookbook-step figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; }
+@media (min-width: 1050px) {
+  .cookbook-step:has(figure) .cookbook-step-copy { display: inline-block; width: 50%; vertical-align: top; }
+  .cookbook-step:has(figure) figure { display: inline-block; width: 44%; margin: 4px 0 0 4%; vertical-align: top; }
+}
+@media (max-width: 800px) {
+  .cookbook-hero { padding-top: 90px; }
+  .cookbook-hero::before { background: linear-gradient(0deg, var(--canvas), rgba(5,6,7,.72) 54%, rgba(5,6,7,.62)); }
+  .cookbook-steps { margin-top: 30px; padding-left: 26px; }
+  .cookbook-step { padding-block: 28px; }
+}

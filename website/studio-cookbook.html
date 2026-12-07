@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050607">
+  <meta name="description" content="A first project in Loom Studio, from a folder of night-sky exposures to a finished image.">
+  <title>Loom Studio Cookbook</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="./"><img class="brand-mark" src="assets/loom-mark.svg" width="38" height="38" alt=""><span class="brand-name">Loom Studio</span></a>
+  </div>
+</header>
+
+<main id="main" class="cookbook">
+  <header class="studio-scene cookbook-hero" data-parallax>
+    <img class="studio-sky" src="assets/studio-iris-nebula.webp" alt="" fetchpriority="high">
+    <div class="section-shell">
+      <p class="eyebrow">Loom Studio Cookbook</p>
+      <h1>From capture to masters, in one click</h1>
+      <p>You come home with a folder of exposures. Loom gives them a home by target and night, helps you choose the strongest frames, and turns them into masters you can develop into a finished image.</p>
+      <a class="button button-primary" href="#first-master">Start your first project</a>
+    </div>
+  </header>
+
+  <section class="section-shell cookbook-philosophy" aria-labelledby="philosophy">
+    <h2 class="section-title" id="philosophy">One project for every night on a target</h2>
+    <p>Think of the Project Library as your shelf of targets. Open one and you can pick up where you left off, add another night, or return to the image you were developing.</p>
+    <p>Each module takes over at a natural point. <strong>Subframes</strong> helps you choose the exposures worth keeping. <strong>Integrate</strong> stacks them into masters, usually one per filter for a mono camera or a color master for a one-shot color camera. <strong>Preprocess</strong> prepares those masters into an image, and <strong>Develop</strong> is where you give it its final look.</p>
+  </section>
+
+  <section class="section-shell cookbook-journey" id="first-master" aria-labelledby="journey-title">
+    <div class="cookbook-journey-heading">
+      <h2 class="section-title" id="journey-title">From the first sub to the first master</h2>
+      <p class="section-intro">Follow one target from your first observing night through to an image you can share.</p>
+    </div>
+    <ol class="cookbook-steps">
+      <li class="cookbook-step">
+        <div class="cookbook-step-copy">
+          <h3>Give your target a home</h3>
+          <p>In the Project Library, choose <strong>New project</strong>. Give it a name, enter your target, and check the project folder before creating it. Each individual exposure is a <em>subframe</em>, or <em>sub</em> for short.</p>
+          <p>In <strong>Subframes</strong>, choose <strong>Import new subs and flats</strong> and select your capture folder. Loom reads the capture times and automatically groups files by observing night. A night runs from local noon to the next local noon, so the frames you take before and after midnight stay together. If Loom asks for a time zone, choose the one where you captured the frames.</p>
+        </div>
+        <figure>
+          <a class="studio-shot" href="assets/studio-library.webp"><img src="assets/studio-library.webp" width="2080" height="1352" loading="lazy" decoding="async" alt="Open a full-size view of the Loom Studio Project Library"></a>
+          <figcaption>Every target has its own project in the library.</figcaption>
+        </figure>
+      </li>
+      <li class="cookbook-step">
+        <div class="cookbook-step-copy">
+          <h3>Choose the subs that belong in the stack</h3>
+          <p>Open a night and pick a filter if you used several. Review Loom’s selection in the quality graph, and click an outlier to see the actual exposure. A preview can tell you whether a low star count came from a passing cloud or whether a soft frame is still worth keeping.</p>
+          <p>Accept or reject a frame to override Loom’s selection. When you’re happy with the exposures going in, switch to <strong>Integrate</strong>.</p>
+        </div>
+      </li>
+      <li class="cookbook-step">
+        <div class="cookbook-step-copy">
+          <h3>Stack your first master</h3>
+          <p>In <strong>Integrate</strong>, check the included lights and the calibration inputs. Lights are the exposures of your target. Flats and any matching darks help correct uneven illumination and camera noise. If Loom flags missing inputs, review the affected night or filter. For a first run, start with the project’s existing settings.</p>
+          <p>Choose <strong>Make masters</strong>. Loom calibrates and aligns the selected lights, then stacks them on the GPU. Inspect the resulting masters and check the total exposure. Zoom in on a few stars and look around the edges before moving on.</p>
+        </div>
+        <figure>
+          <a class="studio-shot" href="assets/studio-integration.webp"><img src="assets/studio-integration.webp" width="2080" height="1334" loading="lazy" decoding="async" alt="Open a full-size view of the Iris Nebula exposure totals and filter previews"></a>
+          <figcaption>Review each filter and its contribution in Integrate.</figcaption>
+        </figure>
+      </li>
+      <li class="cookbook-step">
+        <div class="cookbook-step-copy">
+          <h3>Prepare an image from the masters</h3>
+          <p>Switch to <strong>Preprocess</strong> and review the selected masters. Open <strong>Options</strong> to see what applies to your data. If you shot through narrowband filters, this is where you can choose how to assign them to colors. If you already have masters from another app, use <strong>Import masters</strong> in Subframes to start here.</p>
+          <p>Start with the proposed settings. Leave <strong>Keep linear</strong> off so Loom can stretch the image and reveal faint detail for Develop. If you want to adjust stars separately later, choose star separation when the option and a compatible tool are available. Select <strong>Run preprocessing</strong> if your chosen result needs to be made or refreshed.</p>
+        </div>
+      </li>
+      <li class="cookbook-step">
+        <div class="cookbook-step-copy">
+          <h3>Develop the image, then export it</h3>
+          <p>Open <strong>Develop</strong>. Start with the whole picture in view. Adjust color and light a little at a time, then zoom in to see what the changes did to the stars and fine detail. If you separated the stars, use their controls to change their intensity independently. Crop any rough edges and check <strong>Before and after</strong> before you settle on the result.</p>
+          <p>Choose <strong>Export picture</strong> for a finished image, or <strong>Save PSB</strong> to carry the layers into Photoshop. When you collect another night, reopen the same project and add it to the stack.</p>
+        </div>
+        <figure>
+          <a class="studio-shot" href="assets/studio-develop.webp"><img src="assets/studio-develop.webp" width="2080" height="1358" loading="lazy" decoding="async" alt="Open a full-size view of the Iris Nebula with Develop controls for color, light and stars"></a>
+          <figcaption>In Develop, the image stays in view while you adjust it.</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-bottom"><a class="text-link" href="./">Back to Loom Studio</a><span>© Francesco Carucci</span></div>
+</footer>
+</body>
+</html>
