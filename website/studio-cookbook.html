@@ -66,19 +66,19 @@
       <li class="cookbook-step">
         <div class="cookbook-step-copy">
           <h3>Stack your first master</h3>
-          <p>In <strong>Integrate</strong>, check the included lights and the calibration inputs. Lights are the exposures of your target. Flats and any matching darks help correct uneven illumination and camera noise. If Loom flags missing inputs, review the affected night or filter. For a first run, start with the project’s existing settings.</p>
-          <p>Choose <strong>Make masters</strong>. Loom calibrates and aligns the selected lights, then stacks them on the GPU. Inspect the resulting masters and check the total exposure. Zoom in on a few stars and look around the edges before moving on.</p>
+          <p>Open <strong>Integrate</strong> and choose <strong>Make masters</strong>. Loom checks the exposures you selected in Subframes, applies the calibration frames it can match, then aligns and stacks the exposures into masters.</p>
+          <p>When the run finishes, the results show which masters were made and any warnings or failures. Switch to <strong>Preprocess</strong> when you’re ready to work with those masters.</p>
         </div>
         <figure>
           <div class="cookbook-screenshot-placeholder">Integrate screenshot</div>
-          <figcaption>Review the finished masters and how much exposure time went into each stack.</figcaption>
+          <figcaption>See the masters Loom made from your selected exposures.</figcaption>
         </figure>
       </li>
       <li class="cookbook-step">
         <div class="cookbook-step-copy">
           <h3>Prepare an image from the masters</h3>
           <p>Switch to <strong>Preprocess</strong> and review the selected masters. Open <strong>Options</strong> to see what applies to your data. If you shot through narrowband filters, this is where you can choose how to assign them to colors. If you already have masters from another app, use <strong>Import masters</strong> in Subframes to start here.</p>
-          <p>Start with the proposed settings. Leave <strong>Keep linear</strong> off so Loom can stretch the image and reveal faint detail for Develop. If you want to adjust stars separately later, choose star separation when the option and a compatible tool are available. Select <strong>Run preprocessing</strong> if your chosen result needs to be made or refreshed.</p>
+          <p>Start with the proposed settings. Leave <strong>Keep linear</strong> off so Loom can stretch the image and reveal faint detail for Develop. If you want to adjust stars separately later, choose star separation when the option is available and you have a compatible tool to extract stars, such as <strong>StarXTerminator</strong> or <strong>SyQon Studio Axiom</strong>. Select <strong>Run preprocessing</strong> if your chosen result needs to be made or refreshed.</p>
         </div>
         <figure>
           <div class="cookbook-screenshot-placeholder">Preprocess screenshot</div>
@@ -89,7 +89,7 @@
         <div class="cookbook-step-copy">
           <h3>Develop the image, then export it</h3>
           <p>Open <strong>Develop</strong>. Start with the whole picture in view. Adjust color and light a little at a time, then zoom in to see what the changes did to the stars and fine detail. If you separated the stars, use their controls to change their intensity independently. Crop any rough edges and check <strong>Before and after</strong> before you settle on the result.</p>
-          <p>Choose <strong>Export picture</strong> for a finished image, or <strong>Save PSB</strong> to carry the layers into Photoshop. When you collect another night, reopen the same project and add it to the stack.</p>
+          <p>Choose <strong>Export picture</strong> for a finished image, or <strong>Save PSB</strong> to carry the layers into Photoshop. When you collect another night, reopen the same project and choose <strong>Import new subs and flats</strong> in <strong>Subframes</strong>. Loom automatically adds the accepted subs to the next stack.</p>
         </div>
         <figure>
           <a class="studio-shot" href="assets/studio-develop.webp"><img src="assets/studio-develop.webp" width="2080" height="1358" loading="lazy" decoding="async" alt="Open a full-size view of the Iris Nebula with Develop controls for color, light and stars"></a>
