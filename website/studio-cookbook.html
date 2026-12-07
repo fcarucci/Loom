@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#050607">
   <meta name="description" content="A first project in Loom Studio, from a folder of night-sky exposures to a finished image.">
   <title>Loom Studio Cookbook</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/studio-app-icon.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -14,7 +14,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="nav-shell">
-    <a class="brand" href="./"><img class="brand-mark" src="assets/loom-mark.svg" width="38" height="38" alt=""><span class="brand-name">Loom Studio</span></a>
+    <a class="brand" href="./"><img class="brand-mark" src="assets/studio-app-icon.png" width="38" height="38" alt=""><span class="brand-name">Loom Studio</span></a>
   </div>
 </header>
 
@@ -33,15 +33,6 @@
     <h2 class="section-title" id="philosophy">One project, all your nights</h2>
     <p>Think of the Project Library as your shelf of targets. Open one and you can pick up where you left off, add another night, or return to the image you were developing.</p>
     <p>Each module takes over at a natural point. <strong>Subframes</strong> helps you choose the exposures worth keeping. <strong>Integrate</strong> stacks them into masters, usually one per filter for a mono camera or a color master for a one-shot color camera. <strong>Preprocess</strong> prepares those masters into an image, and <strong>Develop</strong> is where you give it its final look.</p>
-    <nav class="cookbook-manual-nav" aria-label="Module manuals">
-      <h3>Module manuals</h3>
-      <div class="button-row">
-        <a class="button button-secondary" href="studio-subframes.html">Subframes</a>
-        <a class="button button-secondary" href="studio-integrate.html">Integrate</a>
-        <a class="button button-secondary" href="studio-preprocess.html">Preprocess</a>
-        <a class="button button-secondary" href="studio-develop.html">Develop</a>
-      </div>
-    </nav>
   </section>
 
   <section class="section-shell cookbook-journey" id="first-master" aria-labelledby="journey-title">
@@ -52,7 +43,7 @@
     <ol class="cookbook-steps">
       <li class="cookbook-step">
         <div class="cookbook-step-copy">
-          <h3>Give your target a home</h3>
+          <h3><a class="cookbook-manual-link" href="studio-project-library.html">Give your target a home</a></h3>
           <p>In the Project Library, choose <strong>New project</strong>. Give it a name, enter your target, and check the project folder before creating it. Each individual exposure is a <em>subframe</em>, or <em>sub</em> for short.</p>
           <p>In <strong>Subframes</strong>, choose <strong>Import new subs and flats</strong> and select your capture folder. Loom reads the capture times and automatically groups files by observing night. A night runs from local noon to the next local noon, so the frames you take before and after midnight stay together. If Loom asks for a time zone, choose the one where you captured the frames.</p>
         </div>
