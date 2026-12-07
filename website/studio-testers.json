@@ -1,32 +1,29 @@
 {
   "schema": 1,
-  "id": "b690-c34608bf",
+  "id": "b691-0f5bd856",
   "version": "0.1.0",
-  "number": 690,
-  "commit": "c34608bf562384d6133264b9e0bca11bbae601bd",
-  "core_commit": "3d63b38a69894972107c07830e727721e717efc1",
-  "tag": "studio-tester-b690-c34608bf",
-  "published_at": "2026-12-07T16:46:57Z",
-  "expires_at": "2026-12-13T16:46:57Z",
+  "number": 691,
+  "commit": "0f5bd856e573c483b5bfe2ab92a52a0fa958930d",
+  "core_commit": "b8ed39cf3115734f0002894115aaae12ad6e5b59",
+  "tag": "studio-tester-b691-0f5bd856",
+  "published_at": "2026-12-07T17:30:44Z",
+  "expires_at": "2026-12-13T17:30:44Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b690-c34608bf-macos-arm64.dmg",
-      "sha256": "b9a313b648b7e81fd3c21aa18b5555d8735f06e5e4ca5985986de4a2679378d6",
-      "size": 44911185
+      "name": "LoomStudio-0.1.0-b691-0f5bd856-macos-arm64.dmg",
+      "sha256": "1ad8ab45e15d8a7e8724372b893472d61c974256be4937b116738ecbecf0003b",
+      "size": 44777096
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b690-c34608bf-windows-x64.zip",
-      "sha256": "6d25a1d31c3ec8a54d64a8c9fdc476ea9717168dc4c5be4595440189aa750eb5",
-      "size": 39883121
+      "name": "LoomStudio-0.1.0-b691-0f5bd856-windows-x64.zip",
+      "sha256": "a5f8fe2805f58aa8e352b2f5b21004326fc1700e6485c19aa3ac2b0a7a488453",
+      "size": 39932012
     }
   },
   "changelog": [
-    "SyQon DeepGradient now uses the local DeepGradient Mini model; DeepGradient Pro runs only when you choose it.",
-    "Cancel now stops external tools immediately, and a tool that shows no sign of life for two to five minutes is stopped with a clear message.",
-    "If the graphics driver resets during processing, Loom restarts itself and tells you what happened; the diagnostics zip now includes a GPU trace.",
-    "Frame weights for colour images are now measured per channel; weights cached by earlier builds are measured again once.",
-    "Integration and drizzle use a large-scale rejection that leaves stars intact.",
-    "Develop can show HDR on capable displays and export HDR JPEG XL.",
-    "If Loom crashes after it has opened, the next start is now normal instead of minimal mode."
+    "PixInsight is no longer refused with a bogus \"lacks required unattended slot\" error.",
+    "Hidden folders such as .claude are no longer reported as unrecorded day folders.",
+    "Frame weighting now uses PSF SNR over the square root of FWHM: about 1.5% better background SNR, with stars about 1.5 to 2% wider.",
+    "Spectrophotometric colour calibration (SPCC) can apply a per-rig colour correction, and palettes get a mapped colour calibration."
   ]
 }
