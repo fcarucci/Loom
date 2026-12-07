@@ -1,29 +1,34 @@
 {
   "schema": 1,
-  "id": "b691-0f5bd856",
+  "id": "b692-9fe98c70",
   "version": "0.1.0",
-  "number": 691,
-  "commit": "0f5bd856e573c483b5bfe2ab92a52a0fa958930d",
+  "number": 692,
+  "commit": "9fe98c701e0f6385207f51f42efe1440a548df3a",
   "core_commit": "b8ed39cf3115734f0002894115aaae12ad6e5b59",
-  "tag": "studio-tester-b691-0f5bd856",
-  "published_at": "2026-12-07T17:30:44Z",
-  "expires_at": "2026-12-13T17:30:44Z",
+  "tag": "studio-tester-b692-9fe98c70",
+  "published_at": "2026-12-07T19:32:19Z",
+  "expires_at": "2026-12-13T19:32:19Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b691-0f5bd856-macos-arm64.dmg",
-      "sha256": "1ad8ab45e15d8a7e8724372b893472d61c974256be4937b116738ecbecf0003b",
-      "size": 44777096
+      "name": "LoomStudio-0.1.0-b692-9fe98c70-macos-arm64.dmg",
+      "sha256": "65f2da06c5e229fc6a829f88a06fcce49b8a4ba288aeb582e34e2bd5960dd555",
+      "size": 44792021
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b691-0f5bd856-windows-x64.zip",
-      "sha256": "a5f8fe2805f58aa8e352b2f5b21004326fc1700e6485c19aa3ac2b0a7a488453",
-      "size": 39932012
+      "name": "LoomStudio-0.1.0-b692-9fe98c70-windows-x64.zip",
+      "sha256": "fe699b5cc6f303951739b076c5d6c3c0cc393812c6b7c0f954f2cf19253908d1",
+      "size": 40003832
     }
   },
   "changelog": [
-    "PixInsight is no longer refused with a bogus \"lacks required unattended slot\" error.",
-    "Hidden folders such as .claude are no longer reported as unrecorded day folders.",
-    "Frame weighting now uses PSF SNR over the square root of FWHM: about 1.5% better background SNR, with stars about 1.5 to 2% wider.",
-    "Spectrophotometric colour calibration (SPCC) can apply a per-rig colour correction, and palettes get a mapped colour calibration."
+    "Develop HDR reworked: bright stars are lifted into the display's HDR range and the Peak brightness and Star highlights controls now visibly act; Peak brightness runs from 1.00 to your display's headroom in steps of 0.01; moving a slider turns HDR on; Compare with SDR.",
+    "Mixed LRGB + narrowband projects now run through the native palette and broadband routes, without a PixInsight reference session.",
+    "The Preprocess that follows Make masters now shows its own run window and progress, and the play button no longer says masters are in progress during it.",
+    "After a successful Preprocess the round button becomes a check (Accept).",
+    "The app keeps applying background work results while its window is covered or minimized (jobs no longer appear to run for minutes after they finished).",
+    "Develop: dragging a slider now always finishes a picture on slower machines.",
+    "Colour filter kind: an unanswered master now says Choose and names the option to set; dual-band colour masters with no palette choice get the automatic HOO palette.",
+    "The drizzle option explains that 1x is ordinary integration and dithering is separate.",
+    "Diagnostics: a UI watchdog logs when the window stops responding (what the app was doing, the job and step), the worker logs a heartbeat during long GPU steps, and closing a project no longer waits for its worker. Please send diagnostics if the window ever stops responding."
   ]
 }
