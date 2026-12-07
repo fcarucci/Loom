@@ -74,6 +74,19 @@ test('stages the tester guide and manifest without adding navigation links', t =
       /studio-testers(?:-guide)?[.]html/);
   }
 });
+test('publishes each module manual linked from the cookbook', t => {
+  const f = fixture(t);
+  const result = f.run();
+  assert.equal(result.status, 0, result.stderr);
+  const cookbook = fs.readFileSync(path.join(f.output, 'studio-cookbook.html'), 'utf8');
+  for (const module of ['subframes', 'integrate', 'preprocess', 'develop']) {
+    const name = `studio-${module}.html`;
+    assert.ok(cookbook.includes(`href="${name}"`), name);
+    const manual = fs.readFileSync(path.join(f.output, name), 'utf8');
+    assert.match(manual, /href="studio-cookbook[.]html#first-master"/);
+    assert.match(manual, /href="styles[.]css[?]v=[0-9a-f]{16}"/);
+  }
+});
 test('fails closed on a damaged archive before creating public output', t => {
   const f=fixture(t); fs.appendFileSync(path.join(f.updater,currentPackage),'damage');
   const result=f.run(); assert.notEqual(result.status,0); assert.match(result.stderr,/Archive checksum mismatch/); assert.equal(fs.existsSync(f.output),false);
