@@ -1,32 +1,31 @@
 {
   "schema": 1,
-  "id": "b693-c0d9cdd4",
+  "id": "b694-562a2e1d",
   "version": "0.1.0",
-  "number": 693,
-  "commit": "c0d9cdd4d01d6c2a46e30b1fa3b266a02b93061c",
-  "core_commit": "bad44fdc404c07a7cfa4fbbb41c6c8e1a5263959",
-  "tag": "studio-tester-b693-c0d9cdd4",
-  "published_at": "2026-12-07T21:15:27Z",
-  "expires_at": "2026-12-13T21:15:27Z",
+  "number": 694,
+  "commit": "562a2e1dbc05fc73ef2bcdcdc1fc9bc0456f8b00",
+  "core_commit": "0374d3975a97db8defc1c8ab0197de6c202147ab",
+  "tag": "studio-tester-b694-562a2e1d",
+  "published_at": "2026-12-08T04:57:19Z",
+  "expires_at": "2026-12-14T04:57:19Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b693-c0d9cdd4-macos-arm64.dmg",
-      "sha256": "67c1e76294645cc4fb60acf88f88b42f9f2ca3a70f0c4cf635161452165eefd2",
-      "size": 44840778
+      "name": "LoomStudio-0.1.0-b694-562a2e1d-macos-arm64.dmg",
+      "sha256": "6163a88bbd75870423fa5f70f26c70013fb5708c07669f984eb01b75eeabbff8",
+      "size": 45035455
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b693-c0d9cdd4-windows-x64.zip",
-      "sha256": "980c4510a0135ff8ffd67485dfb46cc52ab2da363e4f2cf92b861672d63e55bd",
-      "size": 39997871
+      "name": "LoomStudio-0.1.0-b694-562a2e1d-windows-x64.zip",
+      "sha256": "18f31ec99d2b5b12a457f3b257e60c42b67698e3a5f4bd944b0935a7d9b51d9b",
+      "size": 40321099
     }
   },
   "changelog": [
-    "Preprocess: PixInsight now starts only when a step actually needs it, never at startup or for native-only runs.",
-    "Settings: the global Preprocessing page is removed; those options live in the Preprocessing settings dialog.",
-    "Glass buttons are fixed on Settings and in dialogs.",
-    "Develop HDR: the Peak brightness slider is now fine-grained, and moving any HDR slider turns HDR on.",
-    "The window watchdog and non-blocking project close are in: closing a project no longer waits for its worker.",
-    "Native large-scale rejection is improved: it runs on the GPU (ModelClip), leaks fewer faint satellite and plane trails, and leaves bright stars unaffected. Large-scale results are recomputed once.",
-    "Narrowband palette tests added."
+    "Intel integrated graphics: GPU processing is turned off there because it is not reliable (it caused GPU device loss). A new \"GPU processing\" switch is in Settings > General > Processing; it is disabled with an explanation on Intel integrated graphics.",
+    "Flats: for colour (one-shot colour) cameras, flats with no filter now match colour lights, and master flats are built without flat-darks (a flat-dark is no longer required). Colour frames with no filter are labelled RGB.",
+    "Auto GHS: a new automatic stretch method that always produces a picture, offered next to MTF (MTF stays the default).",
+    "Memory: much lower peak memory in large Mixed-route Preprocess runs.",
+    "Colour calibration: native colour calibration comparison against PixInsight documented; star colour spectra from Gaia XP data used where available.",
+    "The colour-master split now works with the default native gradient tool."
   ]
 }
