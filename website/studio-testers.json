@@ -1,28 +1,34 @@
 {
   "schema": 1,
-  "id": "b697-a24b4de6",
+  "id": "b698-614c9e9a",
   "version": "0.1.0",
-  "number": 697,
-  "commit": "a24b4de6c96e99d3be7954e92eb40551ad290187",
-  "core_commit": "0374d3975a97db8defc1c8ab0197de6c202147ab",
-  "tag": "studio-tester-b697-a24b4de6",
-  "published_at": "2026-12-08T06:14:30Z",
-  "expires_at": "2026-12-14T06:14:30Z",
+  "number": 698,
+  "commit": "614c9e9a66cf78863c470bb418f479f1e93c28b7",
+  "core_commit": "74527e9ac528e85f18c81acf8be3e3306db5ab5f",
+  "tag": "studio-tester-b698-614c9e9a",
+  "published_at": "2026-12-08T21:54:57Z",
+  "expires_at": "2026-12-14T21:54:57Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b697-a24b4de6-macos-arm64.dmg",
-      "sha256": "30d52188c43f8df9577c50f6e2f119b45350f74038cc785818bb090e93ba30f5",
-      "size": 45376966
+      "name": "LoomStudio-0.1.0-b698-614c9e9a-macos-arm64.dmg",
+      "sha256": "a62454da769b26cc2fafbe3c7789cfa8cc61a7b047d595255e042f46e440fb84",
+      "size": 45553688
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b697-a24b4de6-windows-x64.zip",
-      "sha256": "e0d854b80c3d6e73aca4a937626cb256e5f458fda7de944de48672fdbf739410",
-      "size": 40482891
+      "name": "LoomStudio-0.1.0-b698-614c9e9a-windows-x64.zip",
+      "sha256": "cec75d9a52cf673ab3f121fc671246b22935cce2bea4712c2870403b315b66c0",
+      "size": 40761015
     }
   },
   "changelog": [
-    "DWARF import: Duo-Band frames are left out with a visible note (\"N Duo-Band frames skipped (not supported yet)\"); Astro frames are imported as plain colour (RGB, one-shot-colour) data.",
-    "DWARF import: the device's flats now match your lights of the same camera and binning even though they were shot at a different gain, and such a flat is never calibrated with a dark of a mismatched gain.",
-    "Project options dialog redesigned: header, sidebar (General, Target, Project folder), glass plates for each section and a footer; the Target plate shows the detected device and the subs and nights found by the import, and the imported folder's path is no longer shown."
+    "Integration: \"no data\" now comes from frame coverage, not from the sign of the pixel value, so a covered pixel is never exactly 0 and the stacking edges no longer drop out; the integration caches are rebuilt (old integration caches are not reused).",
+    "Sensor defect map: hot pixels missing from your darks are detected from the lights, filled before debayering, logged and recorded in the master's summary; a warning appears when the darks are older than 60 days.",
+    "Windows: GPU work is submitted in smaller pieces; on a GPU device loss the run falls back to the CPU (after two losses GPU compute is off for that adapter, with a \"Use the GPU anyway\" override in Settings) and the window survives a device loss without restarting mid-run. Not verified on Windows or on the AMD 890M.",
+    "HDR: the star/core lift is now a per-pixel curve with no blur. Not yet seen on a display.",
+    "Colour calibration: fixed the Barnard 144 case (a neighbouring star blocks a star only if it is less than 3 mag fainter and within 16 px). Verified on cached data only.",
+    "Integration: redesigned completion dialog (\"Masters Ready\") and a \"Run preprocessing\" capsule; the Preprocess progress card shows the tool's own live lines.",
+    "Star cards are hidden when only RGB data exists; the \"Default:\" text and the MGC option are removed; \"Keep linear\" has a tooltip; the Dolphin name lookup is fixed.",
+    "Faster: GPU ESD for up to 2048 frames, PSF weights, and the cache walk.",
+    "Diagnostics: plate-solve stats, rc-astro json/cfg capture, and the run record now carries the build id and the options that differ from the defaults."
   ]
 }
