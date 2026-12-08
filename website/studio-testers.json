@@ -1,30 +1,28 @@
 {
   "schema": 1,
-  "id": "b696-ccf8740a",
+  "id": "b697-a24b4de6",
   "version": "0.1.0",
-  "number": 696,
-  "commit": "ccf8740a3f2a3ec39cb611e314636aa1dae160bf",
+  "number": 697,
+  "commit": "a24b4de6c96e99d3be7954e92eb40551ad290187",
   "core_commit": "0374d3975a97db8defc1c8ab0197de6c202147ab",
-  "tag": "studio-tester-b696-ccf8740a",
-  "published_at": "2026-12-08T05:42:19Z",
-  "expires_at": "2026-12-14T05:42:19Z",
+  "tag": "studio-tester-b697-a24b4de6",
+  "published_at": "2026-12-08T06:14:30Z",
+  "expires_at": "2026-12-14T06:14:30Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b696-ccf8740a-macos-arm64.dmg",
-      "sha256": "f4cb6cd50ffa7b997170d6fad7f2ee1b0b6694741364d591bc2c64db39adce7f",
-      "size": 45483834
+      "name": "LoomStudio-0.1.0-b697-a24b4de6-macos-arm64.dmg",
+      "sha256": "30d52188c43f8df9577c50f6e2f119b45350f74038cc785818bb090e93ba30f5",
+      "size": 45376966
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b696-ccf8740a-windows-x64.zip",
-      "sha256": "59ebb4653d4e0702c983a941f01e5e2a20c804ac15f25aa312c2735930af0114",
-      "size": 40505329
+      "name": "LoomStudio-0.1.0-b697-a24b4de6-windows-x64.zip",
+      "sha256": "e0d854b80c3d6e73aca4a937626cb256e5f458fda7de944de48672fdbf739410",
+      "size": 40482891
     }
   },
   "changelog": [
-    "Develop: new switch for the star lighting effect on the glass (a sun button in the row of buttons under the picture; off skips the star lighting to reduce graphics work).",
-    "Develop HDR: HDR is always drawn at the screen's maximum brightness; the Peak brightness slider is removed.",
-    "Import recognizes DWARF capture folders (DWARFLAB Astronomy layout) and imports them with their calibration frames.",
-    "Integration settings: new Super resolution option (masters at twice the native resolution, needs 24 or more dithered subs); dithered projects with enough subs are drizzled automatically.",
-    "Preprocess no longer starts by itself after Integration; it runs only when you start it."
+    "DWARF import: Duo-Band frames are left out with a visible note (\"N Duo-Band frames skipped (not supported yet)\"); Astro frames are imported as plain colour (RGB, one-shot-colour) data.",
+    "DWARF import: the device's flats now match your lights of the same camera and binning even though they were shot at a different gain, and such a flat is never calibrated with a dark of a mismatched gain.",
+    "Project options dialog redesigned: header, sidebar (General, Target, Project folder), glass plates for each section and a footer; the Target plate shows the detected device and the subs and nights found by the import, and the imported folder's path is no longer shown."
   ]
 }
