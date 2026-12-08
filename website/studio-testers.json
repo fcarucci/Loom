@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "id": "b698-614c9e9a",
+  "id": "b699-f31bdb75",
   "version": "0.1.0",
-  "number": 698,
-  "commit": "614c9e9a66cf78863c470bb418f479f1e93c28b7",
+  "number": 699,
+  "commit": "f31bdb75dbb5686e4d55c8523950af57cecd0bce",
   "core_commit": "74527e9ac528e85f18c81acf8be3e3306db5ab5f",
-  "tag": "studio-tester-b698-614c9e9a",
-  "published_at": "2026-12-08T21:54:57Z",
-  "expires_at": "2026-12-14T21:54:57Z",
+  "tag": "studio-tester-b699-f31bdb75",
+  "published_at": "2026-12-08T22:20:01Z",
+  "expires_at": "2026-12-14T22:20:01Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b698-614c9e9a-macos-arm64.dmg",
-      "sha256": "a62454da769b26cc2fafbe3c7789cfa8cc61a7b047d595255e042f46e440fb84",
-      "size": 45553688
+      "name": "LoomStudio-0.1.0-b699-f31bdb75-macos-arm64.dmg",
+      "sha256": "61f0da3a508ac69576ff567abf0951b9ec0925c9b86c0a25ee97749944158735",
+      "size": 45553368
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b698-614c9e9a-windows-x64.zip",
-      "sha256": "cec75d9a52cf673ab3f121fc671246b22935cce2bea4712c2870403b315b66c0",
-      "size": 40761015
+      "name": "LoomStudio-0.1.0-b699-f31bdb75-windows-x64.zip",
+      "sha256": "fd762ccfae01d6c9c1164c3f960c6c848c7aab88707a0ce7a12d7043ed7ac1ea",
+      "size": 40729066
     }
   },
   "changelog": [
@@ -29,6 +29,7 @@
     "Integration: redesigned completion dialog (\"Masters Ready\") and a \"Run preprocessing\" capsule; the Preprocess progress card shows the tool's own live lines.",
     "Star cards are hidden when only RGB data exists; the \"Default:\" text and the MGC option are removed; \"Keep linear\" has a tooltip; the Dolphin name lookup is fixed.",
     "Faster: GPU ESD for up to 2048 frames, PSF weights, and the cache walk.",
-    "Diagnostics: plate-solve stats, rc-astro json/cfg capture, and the run record now carries the build id and the options that differ from the defaults."
+    "Diagnostics: plate-solve stats, rc-astro json/cfg capture, and the run record now carries the build id and the options that differ from the defaults.",
+    "Removed the stored MGC option: the pipeline always runs without MGC; old projects with the key still open."
   ]
 }
