@@ -1,27 +1,30 @@
 {
   "schema": 1,
-  "id": "b695-e2ea76d5",
+  "id": "b696-ccf8740a",
   "version": "0.1.0",
-  "number": 695,
-  "commit": "e2ea76d5e7b8f8882a13a19a039528bf2185694f",
+  "number": 696,
+  "commit": "ccf8740a3f2a3ec39cb611e314636aa1dae160bf",
   "core_commit": "0374d3975a97db8defc1c8ab0197de6c202147ab",
-  "tag": "studio-tester-b695-e2ea76d5",
-  "published_at": "2026-12-08T05:19:45Z",
-  "expires_at": "2026-12-14T05:19:45Z",
+  "tag": "studio-tester-b696-ccf8740a",
+  "published_at": "2026-12-08T05:42:19Z",
+  "expires_at": "2026-12-14T05:42:19Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b695-e2ea76d5-macos-arm64.dmg",
-      "sha256": "fcd9e9e1b0273f2a9219f1a115fca2b4641681fad5a4fdc42581f6b4b89a8c76",
-      "size": 45071776
+      "name": "LoomStudio-0.1.0-b696-ccf8740a-macos-arm64.dmg",
+      "sha256": "f4cb6cd50ffa7b997170d6fad7f2ee1b0b6694741364d591bc2c64db39adce7f",
+      "size": 45483834
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b695-e2ea76d5-windows-x64.zip",
-      "sha256": "de58d6c34a8263471db3dcefe75be6ffeb912ab182395fff1bdb9c2e223693b0",
-      "size": 40256273
+      "name": "LoomStudio-0.1.0-b696-ccf8740a-windows-x64.zip",
+      "sha256": "59ebb4653d4e0702c983a941f01e5e2a20c804ac15f25aa312c2735930af0114",
+      "size": 40505329
     }
   },
   "changelog": [
-    "The Filters ('Filter curves') module tab and its page are removed; the app has the four modules again.",
-    "The build id chip in the top band is removed (the build id is still in the window title and Diagnostics)."
+    "Develop: new switch for the star lighting effect on the glass (a sun button in the row of buttons under the picture; off skips the star lighting to reduce graphics work).",
+    "Develop HDR: HDR is always drawn at the screen's maximum brightness; the Peak brightness slider is removed.",
+    "Import recognizes DWARF capture folders (DWARFLAB Astronomy layout) and imports them with their calibration frames.",
+    "Integration settings: new Super resolution option (masters at twice the native resolution, needs 24 or more dithered subs); dithered projects with enough subs are drizzled automatically.",
+    "Preprocess no longer starts by itself after Integration; it runs only when you start it."
   ]
 }
