@@ -1,30 +1,35 @@
 {
   "schema": 1,
-  "id": "b702-939e3d56",
+  "id": "b703-c0b4aae1",
   "version": "0.1.0",
-  "number": 702,
-  "commit": "939e3d568d5c0c9c6dbe7d188bd9a628e966deea",
-  "core_commit": "a3a3197425dd7dfe29d5e0e5f29c30709240e876",
-  "tag": "studio-tester-b702-939e3d56",
-  "published_at": "2026-12-09T19:26:16Z",
-  "expires_at": "2026-12-15T19:26:16Z",
+  "number": 703,
+  "commit": "c0b4aae1c63760a61bfc41ab1f80ea128a633eb2",
+  "core_commit": "c88a3339befc46c1d9804f3455b3bebbcaf4349d",
+  "tag": "studio-tester-b703-c0b4aae1",
+  "published_at": "2026-12-09T23:41:28Z",
+  "expires_at": "2026-12-15T23:41:28Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b702-939e3d56-macos-arm64.dmg",
-      "sha256": "6cc5e92c69a0b69fc3556dd55b48db499be909dc7979829a46354e5a5efba2cc",
-      "size": 46056690
+      "name": "LoomStudio-0.1.0-b703-c0b4aae1-macos-arm64.dmg",
+      "sha256": "aa0046efc72ce4c56c9ed77ac2276cc8af864f15bb0200d0597233674ce96dfc",
+      "size": 46051166
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b702-939e3d56-windows-x64.zip",
-      "sha256": "1b488329e823da96f2090d69ff9fac514470a4354c7fb6d706ca9a87edc34593",
-      "size": 41076980
+      "name": "LoomStudio-0.1.0-b703-c0b4aae1-windows-x64.zip",
+      "sha256": "3eee07ca1830036358a7b07717efa012936000072c140ad1a1b92d24fa75b930",
+      "size": 41155863
     }
   },
   "changelog": [
-    "Plate solving of the integrated master now starts from where the frames point (their recorded plate solves, else the header position, else the target), and a solve with no position to start from stops after one minute instead of spending five. This fixes \"the plate solve did not finish in 5 min\" on sparse fields; the log now says how every solve ended.",
-    "Develop no longer fails with \"No such file or directory\" (os error 2) when the Hα plates are prepared, and errors now say what was being done and on which path.",
-    "Develop: a stuck plate read is stopped after 30 s and the Hα panel says why, with the path; the Opening Develop card has a Cancel button that works at any time.",
-    "Develop: only one session runs at a time. When another is asked for, the newest request wins and the older one ends quietly; an export it was making ends as \"superseded\" and writes no file.",
-    "Develop: the Hα fusion is now built as editable layers (Emission Colour and Emission Detail, each in two parts) with the star mask of Preserve stars. The picture on screen and the saved PSB are made from the same layers, and edits of the colour group act on the picture with the Hα in it."
+    "Plate solving of DWARF mini images (and other single-colour-filter mosaic cameras) now works: stars are found on the mosaic correctly, and a solve that starts from a hint no longer searches the whole sky.",
+    "Masters are solved from the reference frame's own solution. Solves are time-limited, so an import never sits for minutes.",
+    "The Import dialog shows a real Plate solving stage with a counter and no longer sticks at 99%.",
+    "Integration shows a live \"Saving calibrated frames\" count instead of \"no news\".",
+    "Preprocess now defaults to deconvolution, noise reduction, star separation and stretch switched on when the tools are installed.",
+    "The Hα plate now goes through the chosen sharpening and noise tools in Preprocess. Existing projects need Preprocess run again to enable Hα fusion.",
+    "Hα fusion reworked: the emission colour is red only, and the emission detail is cleaner, without sky grain.",
+    "Develop: the tools and star lighting are greyed out while the full picture loads and fade in with it, and Develop opens instantly with a low-resolution picture.",
+    "After a graphics-device loss and restart, a cancelled run is no longer reported as finished. A run with no star removal tool chosen now says it makes no star images.",
+    "Known issues: the Hα pink core and faint red mottle at maximum emission colour; the dark window after an AMD GPU driver reset still needs a restart; the calibrate step still takes about 2 minutes on 350 frames."
   ]
 }
