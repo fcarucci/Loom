@@ -1,35 +1,38 @@
 {
   "schema": 1,
-  "id": "b699-f31bdb75",
+  "id": "b700-6ce86275",
   "version": "0.1.0",
-  "number": 699,
-  "commit": "f31bdb75dbb5686e4d55c8523950af57cecd0bce",
-  "core_commit": "74527e9ac528e85f18c81acf8be3e3306db5ab5f",
-  "tag": "studio-tester-b699-f31bdb75",
-  "published_at": "2026-12-08T22:20:01Z",
-  "expires_at": "2026-12-14T22:20:01Z",
+  "number": 700,
+  "commit": "6ce86275a41c5c582dc84fe4bf356d70a6fa10c1",
+  "core_commit": "b429bc85d868054ea713db8bd6ce9f13d69abce7",
+  "tag": "studio-tester-b700-6ce86275",
+  "published_at": "2026-12-09T05:34:58Z",
+  "expires_at": "2026-12-15T05:34:58Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b699-f31bdb75-macos-arm64.dmg",
-      "sha256": "61f0da3a508ac69576ff567abf0951b9ec0925c9b86c0a25ee97749944158735",
-      "size": 45553368
+      "name": "LoomStudio-0.1.0-b700-6ce86275-macos-arm64.dmg",
+      "sha256": "5fb3afc6db3e06d4123f3130bf8ce54baefd6bf26e4c566db33fe5beba3be745",
+      "size": 45872032
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b699-f31bdb75-windows-x64.zip",
-      "sha256": "fd762ccfae01d6c9c1164c3f960c6c848c7aab88707a0ce7a12d7043ed7ac1ea",
-      "size": 40729066
+      "name": "LoomStudio-0.1.0-b700-6ce86275-windows-x64.zip",
+      "sha256": "b61dcbf1af7d0d01370a4b391a01488250e91a8ccde729b9ea28bf7b79b719dd",
+      "size": 40900876
     }
   },
   "changelog": [
-    "Integration: \"no data\" now comes from frame coverage, not from the sign of the pixel value, so a covered pixel is never exactly 0 and the stacking edges no longer drop out; the integration caches are rebuilt (old integration caches are not reused).",
-    "Sensor defect map: hot pixels missing from your darks are detected from the lights, filled before debayering, logged and recorded in the master's summary; a warning appears when the darks are older than 60 days.",
-    "Windows: GPU work is submitted in smaller pieces; on a GPU device loss the run falls back to the CPU (after two losses GPU compute is off for that adapter, with a \"Use the GPU anyway\" override in Settings) and the window survives a device loss without restarting mid-run. Not verified on Windows or on the AMD 890M.",
-    "HDR: the star/core lift is now a per-pixel curve with no blur. Not yet seen on a display.",
-    "Colour calibration: fixed the Barnard 144 case (a neighbouring star blocks a star only if it is less than 3 mag fainter and within 16 px). Verified on cached data only.",
-    "Integration: redesigned completion dialog (\"Masters Ready\") and a \"Run preprocessing\" capsule; the Preprocess progress card shows the tool's own live lines.",
-    "Star cards are hidden when only RGB data exists; the \"Default:\" text and the MGC option are removed; \"Keep linear\" has a tooltip; the Dolphin name lookup is fixed.",
-    "Faster: GPU ESD for up to 2048 frames, PSF weights, and the cache walk.",
-    "Diagnostics: plate-solve stats, rc-astro json/cfg capture, and the run record now carries the build id and the options that differ from the defaults.",
-    "Removed the stored MGC option: the pipeline always runs without MGC; old projects with the key still open."
+    "Develop: an L,R,G,B + Hα project gets the Hα fusion. The two sliders inject from nothing to all of the Hα plate, colour into the red channel and detail into luminance, on the red flux scale; there is no adaptive toggle, the panel says in one line why it is disabled, and Save writes the fusion layer in the colour group with the registered Hα plate hidden under it. Not yet run in the app.",
+    "Preprocess: LRGB plus one narrowband line now runs as LRGB instead of failing; a refusal for a missing palette names each palette and the lines it lacks.",
+    "Dithering is judged per sub from the plate-solve centre (the WCS PixInsight stores in XISF is read), and Super resolution needs 75% of the subs dithered; ASIAIR dithered nights are no longer split by a refitted focal length or a target that follows each dither; the day card shows a dithering icon and a tooltip saying how much is dithered and which days are not.",
+    "Import plate solves the lights that come without a solution; the warning about sub-pixel offsets against the run's plate solution is removed.",
+    "The drizzle step is named Drizzle on the timeline.",
+    "Export XISF: one file per master on Integrate and one per plate on Preprocess (the per-plate download button is gone); Export picture and Export XISF remember the last export folder.",
+    "Calibration: older darks no longer raise a warning or open the calibration card (this removes the 60-day warning of the previous build); the card opens only for a frame that could not be matched. ASIAIR flats are found in Autorun and Flat folders, matched across a meridian flip by camera angle, and a night with no flats says why. A FITS master dark or flat is handed to PixInsight as an XISF copy.",
+    "Import: copies are verified, retried and repaired when short; the Import button says what runs, from where and for how long; the \"not measured\" box is gone and leftover subs are measured automatically; a day's location editor opens from its map box.",
+    "Integration settings: one PixInsight or Native choice for the whole stack; the large-scale rejection option is removed (always on); the native adaptive stretch has stronger fine detail (loom-core update); HDR star lift is now a smooth luminance gain. HDR and adaptive stretch not yet seen on a display.",
+    "RC-Astro command line: plates outside 0..1 are handed over scaled and the result returns in plate units, which removes the sky pedestal in the starless.",
+    "Processing and completion dialogs: named stage columns with icons, an emerald completion plate with a step report and an Open Develop plate, stacked-frame animation, a more readable timeline; frequency plates read low frequency and high frequency.",
+    "Review chart: the \"No active cut for this metric\" label is removed, star counts are whole numbers and a 0.0% change chip is hidden. Module dialogs close when the module changes or the project closes.",
+    "PixInsight: a run that did not expect a session adopts the running build instead of failing as changed after qualification."
   ]
 }
