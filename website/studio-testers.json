@@ -1,41 +1,30 @@
 {
   "schema": 1,
-  "id": "b701-a65045cc",
+  "id": "b702-939e3d56",
   "version": "0.1.0",
-  "number": 701,
-  "commit": "a65045cc764159c07d6fe0c856b889b1682faea3",
-  "core_commit": "28c40e1377812103d6ae65bbd29491cf7ab37e4e",
-  "tag": "studio-tester-b701-a65045cc",
-  "published_at": "2026-12-09T06:03:42Z",
-  "expires_at": "2026-12-15T06:03:42Z",
+  "number": 702,
+  "commit": "939e3d568d5c0c9c6dbe7d188bd9a628e966deea",
+  "core_commit": "a3a3197425dd7dfe29d5e0e5f29c30709240e876",
+  "tag": "studio-tester-b702-939e3d56",
+  "published_at": "2026-12-09T19:26:16Z",
+  "expires_at": "2026-12-15T19:26:16Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b701-a65045cc-macos-arm64.dmg",
-      "sha256": "6585fe6fcdfad8c433487040aed50c85d55f35fdfd250bab954fba3840aa3833",
-      "size": 45853635
+      "name": "LoomStudio-0.1.0-b702-939e3d56-macos-arm64.dmg",
+      "sha256": "6cc5e92c69a0b69fc3556dd55b48db499be909dc7979829a46354e5a5efba2cc",
+      "size": 46056690
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b701-a65045cc-windows-x64.zip",
-      "sha256": "1d8d58d37d4c758190aa1b0e72fa52ed00bbfec82b85c221a09b3a2fe103e8b2",
-      "size": 40980733
+      "name": "LoomStudio-0.1.0-b702-939e3d56-windows-x64.zip",
+      "sha256": "1b488329e823da96f2090d69ff9fac514470a4354c7fb6d706ca9a87edc34593",
+      "size": 41076980
     }
   },
   "changelog": [
-    "Develop: an L,R,G,B + Hα project gets the Hα fusion. Develop opens at once and the Hα fusion prepares in about 3 s at full size, the panel and the loading card naming the phase; the two sliders inject from nothing to all of the Hα plate, colour into the red channel and detail into luminance, on the red flux scale; there is no adaptive toggle, the panel says in one line why it is disabled, and Save writes the fusion layer in the colour group with the registered Hα plate hidden under it. Not yet run in the app.",
-    "Preprocess: LRGB plus one narrowband line now runs as LRGB instead of failing; a refusal for a missing palette names each palette and the lines it lacks.",
-    "Dithering is judged per sub from the plate-solve centre (the WCS PixInsight stores in XISF is read), and Super resolution needs 75% of the subs dithered; ASIAIR dithered nights are no longer split by a refitted focal length or a target that follows each dither; the day card shows a dithering icon and a tooltip saying how much is dithered and which days are not.",
-    "Import plate solves the lights that come without a solution; the warning about sub-pixel offsets against the run's plate solution is removed.",
-    "The drizzle step is named Drizzle on the timeline.",
-    "Export XISF: one file per master on Integrate and one per plate on Preprocess (the per-plate download button is gone); Export picture and Export XISF remember the last export folder.",
-    "Calibration: older darks no longer raise a warning or open the calibration card (this removes the 60-day warning of the previous build); the card opens only for a frame that could not be matched. ASIAIR flats are found in Autorun and Flat folders, matched across a meridian flip by camera angle, and a night with no flats says why. A FITS master dark or flat is handed to PixInsight as an XISF copy.",
-    "Import: copies are verified, retried and repaired when short; the Import button says what runs, from where and for how long; the \"not measured\" box is gone and leftover subs are measured automatically; a day's location editor opens from its map box.",
-    "Integration settings: one PixInsight or Native choice for the whole stack; the large-scale rejection option is removed (always on); the native adaptive stretch has stronger fine detail (loom-core update); HDR star lift is now a smooth luminance gain. HDR and adaptive stretch not yet seen on a display.",
-    "RC-Astro command line: plates outside 0..1 are handed over scaled and the result returns in plate units, which removes the sky pedestal in the starless.",
-    "Processing and completion dialogs: named stage columns with icons, an emerald completion plate with a step report and an Open Develop plate, stacked-frame animation, a more readable timeline; frequency plates read low frequency and high frequency.",
-    "Review chart: the \"No active cut for this metric\" label is removed, star counts are whole numbers and a 0.0% change chip is hidden. Module dialogs close when the module changes or the project closes.",
-    "PixInsight: a run that did not expect a session adopts the running build instead of failing as changed after qualification.",
-    "Preprocess: the tail of a run after Publishing (reading every product back, making the previews) now shows progress with the file being recorded and the preview being made.",
-    "Import: a device's own stacked or thumbnail files (stacked-*) are never imported as subs, and when integration refuses a filter because its frames differ in channel layout the message names the frames of each layout and how many there are.",
-    "Import: a DWARF session folder picked directly is recognised as one night, and its failed_* exposures are skipped with the reason \"failed capture\" instead of being imported as lights."
+    "Plate solving of the integrated master now starts from where the frames point (their recorded plate solves, else the header position, else the target), and a solve with no position to start from stops after one minute instead of spending five. This fixes \"the plate solve did not finish in 5 min\" on sparse fields; the log now says how every solve ended.",
+    "Develop no longer fails with \"No such file or directory\" (os error 2) when the Hα plates are prepared, and errors now say what was being done and on which path.",
+    "Develop: a stuck plate read is stopped after 30 s and the Hα panel says why, with the path; the Opening Develop card has a Cancel button that works at any time.",
+    "Develop: only one session runs at a time. When another is asked for, the newest request wins and the older one ends quietly; an export it was making ends as \"superseded\" and writes no file.",
+    "Develop: the Hα fusion is now built as editable layers (Emission Colour and Emission Detail, each in two parts) with the star mask of Preserve stars. The picture on screen and the saved PSB are made from the same layers, and edits of the colour group act on the picture with the Hα in it."
   ]
 }
