@@ -1,35 +1,37 @@
 {
   "schema": 1,
-  "id": "b703-c0b4aae1",
+  "id": "b704-5e392d95",
   "version": "0.1.0",
-  "number": 703,
-  "commit": "c0b4aae1c63760a61bfc41ab1f80ea128a633eb2",
-  "core_commit": "c88a3339befc46c1d9804f3455b3bebbcaf4349d",
-  "tag": "studio-tester-b703-c0b4aae1",
-  "published_at": "2026-12-09T23:41:28Z",
-  "expires_at": "2026-12-15T23:41:28Z",
+  "number": 704,
+  "commit": "5e392d95a7e6fabc6b3b27a67381945089418f9e",
+  "core_commit": "e67627b28fa237c0da9aba54b8417a8e03d50a40",
+  "tag": "studio-tester-b704-5e392d95",
+  "published_at": "2026-12-10T21:20:31Z",
+  "expires_at": "2026-12-16T21:20:31Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b703-c0b4aae1-macos-arm64.dmg",
-      "sha256": "aa0046efc72ce4c56c9ed77ac2276cc8af864f15bb0200d0597233674ce96dfc",
-      "size": 46051166
+      "name": "LoomStudio-0.1.0-b704-5e392d95-macos-arm64.dmg",
+      "sha256": "7b9b5b429fe0170f12d116cc064d52bedff23ed3092fc7f8ed918a0fcad2aa40",
+      "size": 46275208
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b703-c0b4aae1-windows-x64.zip",
-      "sha256": "3eee07ca1830036358a7b07717efa012936000072c140ad1a1b92d24fa75b930",
-      "size": 41155863
+      "name": "LoomStudio-0.1.0-b704-5e392d95-windows-x64.zip",
+      "sha256": "b91b8f1a2ed57241731eaec493ad5982bdc2537478504365031031bec4db4a7f",
+      "size": 41312500
     }
   },
   "changelog": [
-    "Plate solving of DWARF mini images (and other single-colour-filter mosaic cameras) now works: stars are found on the mosaic correctly, and a solve that starts from a hint no longer searches the whole sky.",
-    "Masters are solved from the reference frame's own solution. Solves are time-limited, so an import never sits for minutes.",
-    "The Import dialog shows a real Plate solving stage with a counter and no longer sticks at 99%.",
-    "Integration shows a live \"Saving calibrated frames\" count instead of \"no news\".",
-    "Preprocess now defaults to deconvolution, noise reduction, star separation and stretch switched on when the tools are installed.",
-    "The Hα plate now goes through the chosen sharpening and noise tools in Preprocess. Existing projects need Preprocess run again to enable Hα fusion.",
-    "Hα fusion reworked: the emission colour is red only, and the emission detail is cleaner, without sky grain.",
-    "Develop: the tools and star lighting are greyed out while the full picture loads and fade in with it, and Develop opens instantly with a low-resolution picture.",
-    "After a graphics-device loss and restart, a cancelled run is no longer reported as finished. A run with no star removal tool chosen now says it makes no star images.",
-    "Known issues: the Hα pink core and faint red mottle at maximum emission colour; the dark window after an AMD GPU driver reset still needs a restart; the calibrate step still takes about 2 minutes on 350 frames."
+    "The calibrate step is faster: the cache is saved once per batch of frames instead of twice per frame.",
+    "Star catalogue sources are chosen by speed: several are raced for each request and the first good answer wins, with no probe requests on the measuring path.",
+    "Measuring no longer waits for the network, and plate solving runs after it. The Import dialog shows a new Finalizing step for the solving, and the ring shows the percentage alone.",
+    "Diagnostics: star removal checks whether the tool's result lies on the plate and logs a shift if it does not, and a failed plate solve of a master adds its evidence (crops, star lists, registration) to the error report.",
+    "Sensor defects and hot pixels are never mistaken for stars, including on lights with no calibration frames, so registration no longer locks on them. Stars of defocused or undersampled frames are registered.",
+    "Drizzle fixes for colour lights and lights with no calibration; the feature is now named Super Resolution in dialogs.",
+    "A mosaic is now refused up front with a clear message that mosaics are not supported yet (one panel at a time).",
+    "DWARF mini: darks and flats from the device folder are imported and used from any folder of the device layout, including one with a session and hidden folders. A flat needs no date and the filter kinds are known, so nothing is asked.",
+    "Processing dialogs (Preprocessing, Integration, import scanning) show their full layout, ring and step strip from the first frame.",
+    "Show in folder opens the exported file's folder on Windows.",
+    "The white reference step is now named SPCC.",
+    "Known issues: the Hα pink core and faint red mottle at maximum emission colour; the dark window after an AMD GPU driver reset still needs a restart."
   ]
 }
