@@ -1,36 +1,37 @@
 {
   "schema": 1,
-  "id": "b705-355cb4b7",
+  "id": "b706-81a21c4c",
   "version": "0.1.0",
-  "number": 705,
-  "commit": "355cb4b786784f21a10062c1f2a10e044ea548c0",
-  "core_commit": "dbe7a53c35396ac709f96b54a45f25a5856ed55d",
-  "tag": "studio-tester-b705-355cb4b7",
-  "published_at": "2026-12-11T03:44:08Z",
-  "expires_at": "2026-12-17T03:44:08Z",
+  "number": 706,
+  "commit": "81a21c4c79100b9c708e36276316c795735aa1e3",
+  "core_commit": "5c9cdd94391a89c5129bb37d20f3afc6db587d28",
+  "tag": "studio-tester-b706-81a21c4c",
+  "published_at": "2026-12-11T16:25:23Z",
+  "expires_at": "2026-12-17T16:25:23Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b705-355cb4b7-macos-arm64.dmg",
-      "sha256": "47389baf5864299fbbb5ef2655c7e8def174da91f29e07f0b6560497614f5bfd",
-      "size": 46289941
+      "name": "LoomStudio-0.1.0-b706-81a21c4c-macos-arm64.dmg",
+      "sha256": "ea495a05e940fa98a9ae5ac0ea8c5812109a2e65b0ac0003b019b19ce0d297cd",
+      "size": 46283795
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b705-355cb4b7-windows-x64.zip",
-      "sha256": "98750dbfb1bd5f47484765cdd08df8d38bfefc8cf517cc011bf99829c11eda29",
-      "size": 41435833
+      "name": "LoomStudio-0.1.0-b706-81a21c4c-windows-x64.zip",
+      "sha256": "78f8d4854e5f307ba14ad90932418ea6601e8243fa868e78d27ad27b85d40044",
+      "size": 41462654
     }
   },
   "changelog": [
-    "Opening a project no longer freezes when the previous project is busy reading cloud files.",
-    "Frame identity is a fast fingerprint and no longer downloads online-only files.",
-    "Measurements are saved per frame and never re-measured blindly; a silent background pass refreshes older ones. Measuring needs no star catalogue.",
-    "The integration overview refreshes in the background and never blocks Import, Integrate or Preprocess.",
-    "Integrate shows its filters at once. Cancel is immediate, and Preprocess Cancel shows the cancelled report at once.",
-    "The Making masters window opens at once with the input check as its first step. Import Combine flats reports real progress in master flats. The filter cards are clearer glass, and the Make masters tooltip starts with \"Press to\".",
-    "Network waits are bounded: a Preprocess step can no longer stay stuck on a Gaia service (150 s budget, then it continues with a fallback and says so).",
-    "Gaia access races the fastest 3 sources with a cool-down and a persistent cache. New sources: ESASky, XAO, SkyMapper, IRSA. Heidelberg is a second XP source (bit-identical, about 1 s instead of about 100 s).",
-    "Integrate and Super Resolution (drizzle) show granular progress with tiles, planes and frames, and a heartbeat.",
-    "DWARF calibration fixes: hidden folders, dateless flats, filter kind, the project's own darks. A Finalizing step, the Super Resolution label and the SPCC label.",
-    "Known issues: the Hα pink core and faint red mottle at maximum emission colour; the dark window after an AMD GPU driver reset still needs a restart."
+    "Colour: the subject is recognised from the project's target, with the average-spiral white reference as the fallback (fixes too-red NGC 1333-style results).",
+    "Gradient removal: GraXpert-or-native is now the default.",
+    "HDR: separate HDR stars and HDR DSO controls, driven by Highlights.",
+    "Hues: wider overlapping colour ranges.",
+    "Hα: the eye button is a real on/off switch. Preserve stars is reworked.",
+    "Orton saturation is a gradual ramp.",
+    "JXL HDR export now matches the Develop view.",
+    "The Preprocess window says \"Rendering previews\"; the reuse note wording is clearer.",
+    "Progress windows name the file they are waiting for.",
+    "A DWARF folder with no light frames (for example Duo-Band only) now says why it cannot be imported and logs what was found.",
+    "Subs are identified once and the saved identity is trusted.",
+    "The macOS executable and the symbols files are now named loom-studio (internal, no change for users)."
   ]
 }
