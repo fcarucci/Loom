@@ -80,12 +80,28 @@ test('publishes each module manual linked from the cookbook', t => {
   assert.equal(result.status, 0, result.stderr);
   const cookbook = fs.readFileSync(path.join(f.output, 'studio-cookbook.html'), 'utf8');
   assert.doesNotMatch(cookbook, /cookbook-manual-nav/);
-  for (const module of ['project-library', 'subframes', 'integrate', 'preprocess', 'develop']) {
+  const screenshots = {
+    'project-library': ['studio-library.webp'],
+    subframes: ['studio-cookbook-import.webp'],
+    integrate: ['studio-cookbook-integrate.webp'],
+    preprocess: ['studio-cookbook-preprocess.webp'],
+    develop: ['studio-cookbook-develop.webp', 'studio-cookbook-local.webp'],
+  };
+  for (const [module, images] of Object.entries(screenshots)) {
     const name = `studio-${module}.html`;
     assert.ok(cookbook.includes(`<h3><a class="cookbook-manual-link" href="${name}">`), name);
     const manual = fs.readFileSync(path.join(f.output, name), 'utf8');
     assert.match(manual, /href="studio-cookbook[.]html#first-master"/);
     assert.ok(manual.includes('src="assets/studio-app-icon.png"'));
+    for (const image of images) {
+      const asset = `assets/${image}`;
+      for (const html of [cookbook, manual]) {
+        assert.ok(html.includes(`src="${asset}"`), asset);
+        assert.ok(html.includes(`href="${asset}"`), asset);
+      }
+      assert.deepEqual(fs.readFileSync(path.join(f.output, asset)),
+        fs.readFileSync(path.join(root, 'website', asset)));
+    }
     assert.match(manual, /href="styles[.]css[?]v=[0-9a-f]{16}"/);
   }
 });
