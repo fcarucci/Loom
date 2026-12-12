@@ -176,7 +176,9 @@ async function stageSite(options) {
     ['cli-help.txt', Buffer.from(cliHelp)],
     ...['styles.css','app.js'].map(name => [name, fs.readFileSync(path.join(root, 'website', name))]),
     ...['loom-mark.svg','loom-social.png','favicon.svg','platesolve-gpu-stars.png','fly-through-iris.jpg','fly-through-elephant.jpg',
-      'studio-app-icon.png','studio-integration.webp','studio-library.webp','studio-develop.webp','studio-elephant-trunk.webp','studio-iris-nebula.webp'].map(name => ['assets/' + name, fs.readFileSync(path.join(root, 'website/assets', name))]),
+      'studio-app-icon.png','studio-integration.webp','studio-library.webp','studio-develop.webp','studio-elephant-trunk.webp','studio-iris-nebula.webp',
+      'studio-cookbook-import.webp','studio-cookbook-integrate.webp','studio-cookbook-preprocess.webp',
+      'studio-cookbook-develop.webp','studio-cookbook-local.webp'].map(name => ['assets/' + name, fs.readFileSync(path.join(root, 'website/assets', name))]),
     ...['loom.png','frame-selector.png','fly-through.png','banner.jpg'].map(name => ['assets/' + name, fs.readFileSync(path.join(root, 'pixinsight/docs/images', name))])
   ]);
   // Pages and browsers can cache assets across HTML deployments. Every page

@@ -510,21 +510,11 @@ html.js [data-reveal].is-visible { transform: scale(1); transition: transform 15
 .cookbook-step strong, .cookbook-philosophy strong { color: var(--text); }
 .cookbook-step figure { max-width: 640px; margin: 24px 0 0; }
 .cookbook-step figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; }
-.cookbook-screenshot-placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 2080 / 1350;
-  padding: 18px;
-  border: 1px dashed var(--rule);
-  border-radius: clamp(12px, 1.45vw, 20px);
-  background: rgba(255,255,255,.025);
-  color: var(--muted);
-  font-size: 15px;
-  text-align: center;
-}
+.cookbook-shots { max-width: 640px; }
 @media (min-width: 1050px) {
-  .cookbook-step:has(figure) .cookbook-step-copy { display: inline-block; width: 50%; vertical-align: top; }
-  .cookbook-step:has(figure) figure { display: inline-block; width: 44%; margin: 4px 0 0 4%; vertical-align: top; }
+  .cookbook-step .cookbook-step-copy { display: inline-block; width: 50%; vertical-align: top; }
+  .cookbook-step > :is(figure, .cookbook-shots) { display: inline-block; width: 44%; margin: 4px 0 0 4%; vertical-align: top; }
+  .cookbook-shots figure:first-child { margin-top: 0; }
 }
 @media (max-width: 800px) {
   .cookbook-hero { padding-top: 90px; }
