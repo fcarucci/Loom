@@ -1,37 +1,37 @@
 {
   "schema": 1,
-  "id": "b706-81a21c4c",
+  "id": "b707-5f78b210",
   "version": "0.1.0",
-  "number": 706,
-  "commit": "81a21c4c79100b9c708e36276316c795735aa1e3",
-  "core_commit": "5c9cdd94391a89c5129bb37d20f3afc6db587d28",
-  "tag": "studio-tester-b706-81a21c4c",
-  "published_at": "2026-12-11T16:25:23Z",
-  "expires_at": "2026-12-17T16:25:23Z",
+  "number": 707,
+  "commit": "5f78b21026fa3cf7cf9c11f3d4fb2a2f432d5814",
+  "core_commit": "bbf4db1d6449ea59675dde0f190413691e0eed57",
+  "tag": "studio-tester-b707-5f78b210",
+  "published_at": "2026-12-12T00:48:20Z",
+  "expires_at": "2026-12-18T00:48:20Z",
   "platforms": {
     "macos-arm64": {
-      "name": "LoomStudio-0.1.0-b706-81a21c4c-macos-arm64.dmg",
-      "sha256": "ea495a05e940fa98a9ae5ac0ea8c5812109a2e65b0ac0003b019b19ce0d297cd",
-      "size": 46283795
+      "name": "LoomStudio-0.1.0-b707-5f78b210-macos-arm64.dmg",
+      "sha256": "95a52bd9cbb53fb047ca1977ffac21beed2963f0e86480cffbe92ff9adad349a",
+      "size": 46737580
     },
     "windows-x64": {
-      "name": "LoomStudio-0.1.0-b706-81a21c4c-windows-x64.zip",
-      "sha256": "78f8d4854e5f307ba14ad90932418ea6601e8243fa868e78d27ad27b85d40044",
-      "size": 41462654
+      "name": "LoomStudio-0.1.0-b707-5f78b210-windows-x64.zip",
+      "sha256": "a29691cba82c88ef9b32d0e611c8faf154625956310ef3a61d808f56ec1e0814",
+      "size": 41845736
     }
   },
   "changelog": [
-    "Colour: the subject is recognised from the project's target, with the average-spiral white reference as the fallback (fixes too-red NGC 1333-style results).",
-    "Gradient removal: GraXpert-or-native is now the default.",
-    "HDR: separate HDR stars and HDR DSO controls, driven by Highlights.",
-    "Hues: wider overlapping colour ranges.",
-    "Hα: the eye button is a real on/off switch. Preserve stars is reworked.",
-    "Orton saturation is a gradual ramp.",
-    "JXL HDR export now matches the Develop view.",
-    "The Preprocess window says \"Rendering previews\"; the reuse note wording is clearer.",
-    "Progress windows name the file they are waiting for.",
-    "A DWARF folder with no light frames (for example Duo-Band only) now says why it cannot be imported and logs what was found.",
-    "Subs are identified once and the saved identity is trusted.",
-    "The macOS executable and the symbols files are now named loom-studio (internal, no change for users)."
+    "Local adjustments are always on and have their own panel; the radial control is redesigned.",
+    "A point is a capsule with a dropdown; the minus button removes the point.",
+    "Local Brightness and Highlights.",
+    "A Local point selects the object under its centre; the click is fast (no full-plate read) and the tooltip appears at the click.",
+    "Drag the whole disc to move a point.",
+    "PSB export puts the Local points in one \"Local Adjustments\" group, with one group per point.",
+    "Auto GHS puts the white point at the brightest sample (less muffled).",
+    "Sharpen: Large is gentler, Medium stronger, with highlight protection.",
+    "Export shows its phases and progress.",
+    "Tool lines read \"[NoiseXTerminator] ...\" and so on.",
+    "The notice is shown over the last cached picture.",
+    "Hα preparation is no longer redone on each build."
   ]
 }
